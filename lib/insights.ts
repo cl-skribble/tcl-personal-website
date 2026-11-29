@@ -910,6 +910,89 @@ const coreArticles: Article[] = [
     ],
     keywords: ["AI ROI", "measure AI value", "AI in business", "Hypergrowth Summit Singapore", "Dennis Yu AI", "AI adoption"],
   },
+
+  /* ───────────────── From Idea to Impact (Youth Leadership Gathering) ───────────────── */
+  {
+    slug: "from-idea-to-impact-build-initiatives-that-last",
+    title: "From Idea to Impact: Six Lessons on Building Initiatives That Last",
+    seoTitle: "How to Build Initiatives That Last: Six Lessons",
+    description:
+      "Most initiatives start strong and quietly die. Teng Chan Leong shares six lessons from building SAMA on how to build one that lasts and outlives you.",
+    topics: ["leadership", "regional-business"],
+    published: "2026-11-30",
+    summary:
+      "Initiatives last when they are built right and then kept alive. Build right with an objective everyone shares, value you define and deliver, and written terms of engagement. Keep alive by making progress visible, renewing the membership, and building it to outlive the founder. These are the six lessons from SAMA, the alliance of more than 50 independent agencies I founded, shared with young leaders on 28 November 2026.",
+    takeaways: [
+      "Starting something is easy. Keeping it alive is the hard part, and that gap is the gap between an idea and impact.",
+      "Build it right before day one: a one-sentence objective everyone agrees on, value you define and deliver, and terms of engagement written down.",
+      "Keep it alive after day one: make progress visible, renew the membership, and build it to outlive you.",
+      "Promise less and deliver every time. When people stop feeling the value, they leave.",
+      "If it collapses when you leave, it was a project, not an initiative.",
+    ],
+    body: [
+      { type: "p", text: "Starting something is easy. Keeping it alive is the hard part." },
+      { type: "p", text: "On 28 November 2026 I gave a talk called \"From Idea to Impact\" at the GS Council Youth Leadership Gathering in Kuala Lumpur, to university students and young leaders. I used one real example the whole way through: SAMA, the Strategic Asia Marketing Alliance. This is the longer version of what I shared." },
+
+      { type: "h2", text: "Why do most initiatives quietly die?" },
+      { type: "p", text: "Think of a club, a project, a society or a WhatsApp group that started really strong and then went quiet. Most of us have joined one. The idea is rarely the problem. Getting people to move together, and keep moving, is." },
+      { type: "p", text: "That is the gap between an idea and impact. I think of the way across it as two halves: what to get right before day one, and what keeps the thing alive after that. The lessons apply whether you are running a community, a transformation programme, an HR project or a student club." },
+
+      { type: "h2", text: "What is the initiative behind these lessons?" },
+      { type: "p", text: "I run Skribble Group, a marketing and technology group in Kuala Lumpur. Running it, I kept seeing the same pattern. Global brands look at Southeast Asia and see one region. It is many markets, each with its own culture and way of doing business. Meanwhile independent agencies were each stuck in their own country, so regional contracts usually went to big global networks." },
+      { type: "p", text: "SAMA was my answer: what if the Davids worked together, and rivals became partners? We launched the first chapter in Jakarta in August 2024. Today there are more than 50 agencies in five countries." },
+      { type: "p", text: "It helped me to see that SAMA is four things at once:" },
+      { type: "ul", items: [
+        "**A community.** We come together because we share an industry.",
+        "**Commercial.** Members refer clients to each other and help clients grow beyond their own borders.",
+        "**A network.** The honest word is camaraderie. Running a business is lonely, and here you are not alone.",
+        "**A partnership** with industry associations, government bodies, media and technology partners, who bring value no member could get alone.",
+      ] },
+      { type: "p", text: "Every initiative you start will have several facets too. A student club is a community, but it may also need sponsors, which is commercial, and allies, which is partnership. Know which facets you are actually running." },
+
+      { type: "h2", text: "What should you get right before day one?" },
+      { type: "h3", text: "1. A clear objective everyone agrees on" },
+      { type: "p", text: "If people cannot say why you exist in one sentence, each of them will invent their own reason. One thinks it is about networking, another about sales, a third about their own visibility. Then you spend your energy managing the differences." },
+      { type: "p", text: "SAMA's sentence is: make regional collaboration easier, faster and more trusted. Here is a test you can run tonight. Ask three people on your team \"why are we doing this?\" If you get three different answers, you don't have an objective yet. You have a hope." },
+      { type: "h3", text: "2. Define the value, then deliver it" },
+      { type: "p", text: "Once the objective is clear, define the value and deliver it the way you promised. We promise members trusted partners with complementary skills, cross-border opportunities, regional reach and shared growth." },
+      { type: "p", text: "When people stop feeling the value, they leave, and some of our members have. That is not a failure on their side. It is feedback on ours. My advice: promise less, and deliver every time. And be clear about who is responsible for what. We say it this way: SAMA opens the doors, members create the success." },
+      { type: "h3", text: "3. Agree the terms of engagement" },
+      { type: "p", text: "This is the one young leaders skip most often. Everyone arrives with different priorities and a different understanding. Left unspoken, that turns into confusion, and confusion turns into conflicts of interest. So we wrote ours down: who gets in, who competes with whom, and how money flows after a referral." },
+      { type: "p", text: "The simplest example is meetings. Every initiative grows a pile of them, until people stop coming, feel guilty, and quietly leave. We fixed it by stating the commitment openly. Only two meetings are compulsory, a monthly chapter meeting and a monthly social, and everyone knows which two. When people know exactly what is expected, they can keep the commitment." },
+
+      { type: "h2", text: "How do you keep an initiative alive?" },
+      { type: "p", text: "The research agrees with what we learnt the hard way. Elinor Ostrom won the Nobel Prize in Economics in 2009 for studying communities that shared fisheries, forests and water for generations without falling apart. She found design principles that the long-lasting ones had in common: clear boundaries, members who help make the rules, monitoring, fair ways to resolve conflict, and layers nested inside one another." },
+      { type: "p", text: "SAMA lines up with these more closely than I expected. We know who is in and why. Founders vote new members in. We review referrals every month. Country chapters sit inside one regional alliance. We did not design it from her book. We got there by trial and error, and you can start where we ended up." },
+      { type: "h3", text: "4. Make progress visible" },
+      { type: "p", text: "We moved referral tracking from a spreadsheet into an app and review it monthly, because what gets tracked gets talked about. We celebrate members' wins out loud, because their wins are our wins. But do not over-trust the numbers. A tracker does not show the conversations, trust and introductions that turn into business six months later. People stay where they can see progress." },
+      { type: "h3", text: "5. Renew the membership" },
+      { type: "p", text: "Quality over quantity. A passive member drains energy in a way an empty seat never does. Our Malaysia chapter made a hard call this year to step back inactive members rather than carry them. When we bring people in, we look for fit, not just size: energy, a strong portfolio and a record of being accountable. For a club, recruit for commitment, not headcount." },
+      { type: "h3", text: "6. Build it to outlive you" },
+      { type: "p", text: "This is the one I think about most as a founder. Leadership of SAMA is designed to rotate to the next person, and each country president runs their own chapter. Here is the test: if it collapses when you leave, it was a project, not an initiative." },
+
+      { type: "h2", text: "What four questions should you ask before you start?" },
+      { type: "p", text: "I left the delegates with these, just before they wrote their own action commitments:" },
+      { type: "ol", items: [
+        "What is our objective in one sentence, and does everyone say the same thing?",
+        "What value does each person get, and can we deliver it every time?",
+        "What are our terms: who is in, how often do we meet, how do we decide?",
+        "Who takes over when I step back?",
+      ] },
+      { type: "p", text: "If you can answer those four, your idea has a real chance of becoming impact." },
+      { type: "callout", title: "Go deeper", text: "For the thinking behind SAMA, read [why independent agencies should collaborate, not compete, to go regional](/insights/independent-agencies-collaborate-to-go-regional). For the people side of building something that lasts, read [the people around you decide how far you go](/insights/the-people-around-you-decide-how-far-you-go)." },
+    ],
+    faq: [
+      { q: "What makes an initiative last?", a: "Getting three things right before day one (a shared one-sentence objective, defined and delivered value, and written terms of engagement) and three things after (visible progress, renewed membership, and a design that outlives its founder)." },
+      { q: "Why do clubs and community groups fade?", a: "Usually because the objective is unclear, people stop feeling the value, or expectations were never stated, so meetings and commitments pile up until people quietly leave." },
+      { q: "What is SAMA?", a: "SAMA, the Strategic Asia Marketing Alliance, is a network of independent marketing agencies across five countries in Southeast Asia, founded by Teng Chan Leong and launched in Jakarta in August 2024." },
+      { q: "How do you test whether your team shares an objective?", a: "Ask three people on the team why you are doing this. If you get three different answers, you have a hope, not an objective." },
+    ],
+    sources: [
+      { label: "GS Council Youth Leadership Gathering Malaysia 2026, Silka Cheras, Kuala Lumpur, 28 November 2026 (speaker)" },
+      { label: "The Nobel Prize: Elinor Ostrom, Prize in Economic Sciences 2009", href: "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/facts/" },
+    ],
+    keywords: ["how to build a sustainable initiative", "youth leadership Malaysia", "community building lessons", "Elinor Ostrom design principles", "SAMA Strategic Asia Marketing Alliance", "leadership succession"],
+  },
 ];
 
 export const articles: Article[] = [...coreArticles, ...digestArticles];
