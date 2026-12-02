@@ -13,6 +13,85 @@ const cards = (slug: string, alts: string[]) =>
   alts.map((alt, i) => ({ src: `/digest/${slug}/${slug}-${String(i + 1).padStart(2, "0")}.jpg`, alt }));
 
 export const digestArticles: Article[] = [
+  /* ───────────────────────── First principles thinking ───────────────────────── */
+  {
+    slug: "first-principles-thinking",
+    title: "First Principles Thinking: Stop Copying the Answer and Rebuild It",
+    seoTitle: "First Principles Thinking: A Mental Model for Leaders",
+    description:
+      "First principles thinking: break a problem down to what's actually true, then rebuild. Aristotle's origin, Musk's battery example and how agencies can use it.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-03",
+    digestDate: "2026-12-03",
+    summary:
+      "First principles thinking means breaking a problem down to its most basic, verifiable truths and reasoning up from there, instead of copying how things have always been done. The idea goes back to Aristotle. Elon Musk popularised it with his example of pricing a battery from its raw materials rather than its historical cost.",
+    takeaways: [
+      "First principles thinking: break a problem down to what's actually true, then rebuild.",
+      "Its opposite is reasoning by analogy: copying what's always been done.",
+      "Aristotle wrote about knowing a thing through its first principles and simplest elements.",
+      "Elon Musk's battery example contrasts a historical price of about $600 per kWh with about $80 of raw materials.",
+      "In agencies, question defaults like templates, standard retainers and usual timelines.",
+    ],
+    carousel: cards("first-principles-thinking", [
+      "Card 1 of 6. Photo of Chan Leong. Mental models for leaders: first principles. Stop copying the answer. Rebuild it from what's true.",
+      "Card 2 of 6. The idea: break it down, build it back up. The trap: it's always cost this, that's just the price. The fix: ask what's actually true, then rebuild from there.",
+      "Card 3 of 6. The origin: $600 to $80. In an interview with Kevin Rose, Elon Musk said battery packs had historically cost about $600 per kWh. Priced from the raw materials on the London Metal Exchange, he said, it's about $80. The gap is the opportunity.",
+      "Card 4 of 6. In agencies: defaults that nobody questions. The proposal template: built for the last client, not this one. The standard retainer: priced by habit, not by the work. The usual 6-week timeline: is it the need, or just the norm?",
+      "Card 5 of 6. Try it this week: strip it back, then rebuild. One, pick one \"that's how it's done\" in your work. Two, list what's actually true: facts, costs, the real need. Three, rebuild the answer from those truths only.",
+      "Card 6 of 6. Remember: reason up from what's true. After Aristotle and Elon Musk. What's one default in your work worth rebuilding? Chan Leong, CEO, Speaker, Builder.",
+    ]),
+    body: [
+      { type: "p", text: "Every industry has prices, timelines and processes that everyone simply accepts. \"That's what it costs.\" \"That's how long it takes.\"" },
+      { type: "p", text: "First principles thinking asks a simple, uncomfortable question: is that actually true?" },
+
+      { type: "h2", text: "What is first principles thinking?" },
+      { type: "p", text: "First principles thinking means breaking a problem down to its most basic truths, the things you can verify, and then building a solution up from those, rather than starting from what others have done. Its opposite is **reasoning by analogy**: doing something because it's similar to what's been done before." },
+      { type: "p", text: "Analogy is fast and usually fine. First principles is slower, but it's how you find answers that are genuinely better rather than slightly different." },
+
+      { type: "h2", text: "Where does it come from?" },
+      { type: "p", text: "The idea is ancient. In his Physics, Aristotle wrote: \"we do not think that we know a thing until we are acquainted with its primary conditions or first principles, and have carried our analysis as far as its simplest elements.\"" },
+      { type: "p", text: "In modern business, Elon Musk made the term popular. In an interview with Kevin Rose, he described it as a physics way of looking at the world: \"you boil things down to the most fundamental truths … and then reason up from there.\"" },
+
+      { type: "h2", text: "What's the battery example?" },
+      { type: "p", text: "Musk's best-known illustration is the electric car battery. People said battery packs had historically cost around $600 per kilowatt hour and wouldn't get much cheaper. Instead of accepting that, he asked what a battery is made of: cobalt, nickel, aluminium, carbon, polymers for separation and a steel can." },
+      { type: "p", text: "Priced on the London Metal Exchange, he said, those materials came to about $80 per kilowatt hour. The difference between the accepted price and the cost of the materials wasn't a law of nature. It was an opportunity to find cleverer ways to put them together." },
+
+      { type: "h2", text: "How does it apply in marketing and agencies?" },
+      { type: "p", text: "Agencies run on defaults, and many were set for a different client, budget or era:" },
+      { type: "ul", items: [
+        "**The proposal template.** Built for the last pitch. Does this client need the same sections, or a different answer to a different problem?",
+        "**The standard retainer.** Priced by habit. What does the work actually take, and what's it worth to the client?",
+        "**The usual six-week timeline.** Is six weeks the need, or just the norm? Which steps truly depend on each other?",
+        "**The default channel mix.** Do you recommend the same media split because it works, or because it's familiar?",
+      ] },
+      { type: "p", text: "You don't need to rebuild everything. Pick the defaults that cost the most or frustrate clients the most, and question those." },
+
+      { type: "h2", text: "How do you practise first principles thinking?" },
+      { type: "ol", items: [
+        "Pick one \"that's how it's done\" in your work.",
+        "Write down what you're assuming, and separate facts from habits.",
+        "List what's actually true: the real constraints, real costs and the client's real need.",
+        "Rebuild the answer from those truths only, then compare it with the default.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "p", text: "The first is using it for everything. Reasoning from scratch takes energy; analogy is fine for low-stakes, well-understood decisions. The second is mistaking an opinion for a first principle. \"Clients won't pay for strategy\" is a belief, not a fact. It pairs well with [second-order thinking](/insights/second-order-thinking): once you've rebuilt an answer, ask what happens next." },
+
+      { type: "h2", text: "What's one default in your work worth rebuilding?" },
+      { type: "p", text: "Pick one this week. Strip it back to what's true, rebuild it, and see how different your answer looks." },
+    ],
+    faq: [
+      { q: "What is first principles thinking?", a: "It's breaking a problem down to its most basic, verifiable truths and reasoning up from there, instead of copying how things have always been done." },
+      { q: "Where does first principles thinking come from?", a: "The idea goes back to Aristotle, who wrote about knowing a thing through its first principles and simplest elements. Elon Musk popularised it in business." },
+      { q: "What is Elon Musk's battery example?", a: "He said battery packs had historically cost about $600 per kWh, but buying the raw materials on the London Metal Exchange would cost about $80 per kWh, showing room to cut costs." },
+      { q: "How can agencies use first principles thinking?", a: "Question defaults like proposal templates, standard retainers and usual timelines by listing what's actually true for the client, then rebuilding from there." },
+    ],
+    sources: [
+      { label: "Aristotle, Physics, Book I (trans. R. P. Hardie and R. K. Gaye)", href: "https://etc.usf.edu/lit2go/98/physics/1662/book-1/" },
+      { label: "Kevin Rose interview with Elon Musk (Foundation, 2012)" },
+    ],
+    keywords: ["first principles thinking", "first principles", "reasoning by analogy", "Elon Musk battery", "Aristotle", "mental models", "agency leadership", "problem solving"],
+  },
   /* ───────────────────────── Survivorship bias ───────────────────────── */
   {
     slug: "survivorship-bias",
