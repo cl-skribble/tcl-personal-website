@@ -88,7 +88,7 @@ export const digestArticles: Article[] = [
     ],
     sources: [
       { label: "Aristotle, Physics, Book I (trans. R. P. Hardie and R. K. Gaye)", href: "https://etc.usf.edu/lit2go/98/physics/1662/book-1/" },
-      { label: "Kevin Rose interview with Elon Musk (Foundation, 2012)" },
+      { label: "Kevin Rose, Foundation interview with Elon Musk" },
     ],
     keywords: ["first principles thinking", "first principles", "reasoning by analogy", "Elon Musk battery", "Aristotle", "mental models", "agency leadership", "problem solving"],
   },
