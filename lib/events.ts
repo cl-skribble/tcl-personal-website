@@ -98,7 +98,9 @@ export const events: SiteEvent[] = [
     start: "2026-12-15T17:00:00+08:00",
     end: "2026-12-15T20:00:00+08:00",
     timeLabel: "5:00 PM – 8:00 PM · early dinner",
-    venueName: "TRX, Kuala Lumpur (venue to be confirmed)",
+    venueName: "Amazonas, The Exchange TRX",
+    venueAddress: "PL09 & L04.03, Park Level, The Exchange TRX, Kuala Lumpur",
+    venueUrl: "https://www.google.com/maps/search/?api=1&query=Amazonas+The+Exchange+TRX+Kuala+Lumpur",
     audience: "Financial industry leaders. By invitation.",
     fee: "Hosted",
     rsvp: {
