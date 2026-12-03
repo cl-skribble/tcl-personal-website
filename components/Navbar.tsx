@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Button } from "@astryxdesign/core/Button";
 
 // Absolute paths so the links also work from inner pages like /events.
 const links = [
@@ -72,12 +73,7 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="/speaking#book"
-            className="bg-catalyst-blue text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-catalyst-blue-l transition-colors"
-          >
-            Invite to Speak
-          </a>
+          <Button href="/speaking#book" variant="primary" size="sm" label="Invite to Speak" />
         </nav>
 
         {/* Mobile menu button */}
@@ -116,13 +112,8 @@ export default function Navbar() {
                   {l.label}
                 </a>
               ))}
-              <a
-                href="/speaking#book"
-                className="block bg-catalyst-blue text-white text-sm font-semibold px-5 py-2.5 rounded-full text-center hover:bg-catalyst-blue-l transition-colors mt-2"
-                onClick={() => setMenuOpen(false)}
-              >
-                Invite to Speak
-              </a>
+              <Button href="/speaking#book" variant="primary" width="100%" label="Invite to Speak"
+                onClick={() => setMenuOpen(false)} />
             </div>
           </motion.div>
         )}

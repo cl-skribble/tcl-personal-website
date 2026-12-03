@@ -1,3 +1,5 @@
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -141,10 +143,9 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
               </div>
             )}
             {past && e.recapUrl && (
-              <a href={e.recapUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-block mt-8 bg-catalyst-blue text-white font-semibold text-sm px-6 py-3 rounded-full hover:bg-catalyst-blue-l transition-colors">
-                View recap
-              </a>
+              <HStack className="mt-8">
+                <Button href={e.recapUrl} target="_blank" rel="noopener noreferrer" variant="primary" label="View recap" />
+              </HStack>
             )}
           </div>
 
@@ -172,10 +173,8 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
 
             {e.promoCode && !past && <PromoCode code={e.promoCode} note={e.promoNote} />}
             {e.externalUrl && (
-              <a href={e.externalUrl} target="_blank" rel="noopener noreferrer"
-                className="block text-center bg-catalyst-blue text-white font-semibold text-[15px] px-6 py-3.5 rounded-full hover:bg-catalyst-blue-l transition-colors">
-                {e.externalLabel ?? "Event website"} ↗
-              </a>
+              <Button href={e.externalUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" width="100%"
+                label={`${e.externalLabel ?? "Event website"} ↗`} />
             )}
             {open && (
               <RsvpForm

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/events/PageShell";
 import { SITE_URL, jsonLdString } from "@/lib/site";
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
 
 export const metadata: Metadata = {
   title: "Regional Marketing for Independent Agencies | Teng Chan Leong",
@@ -74,7 +76,7 @@ function QuoteList({ items }: { items: Quote[] }) {
       {items.map((q) => (
         <li key={q.text} className="border-l-2 border-blueprint-cyan/60 pl-5">
           <p className="text-white text-lg leading-snug">&ldquo;{q.text}&rdquo;</p>
-          <p className="text-white/45 text-xs mt-1.5">
+          <p className="text-white/60 text-xs mt-1.5">
             <a href={q.href} target="_blank" rel="noopener noreferrer" className="hover:text-blueprint-cyan">{q.source} ↗</a>
           </p>
         </li>
@@ -84,7 +86,7 @@ function QuoteList({ items }: { items: Quote[] }) {
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-white mb-6">{children}</h2>;
+  return <h2 className="mb-8 font-display font-extrabold uppercase tracking-tight leading-[0.95] text-3xl sm:text-4xl text-white before:mb-4 before:block before:h-px before:w-8 before:bg-blueprint-cyan">{children}</h2>;
 }
 
 export default function RegionalMarketingPage() {
@@ -116,7 +118,7 @@ export default function RegionalMarketingPage() {
             win regional work are not the biggest in their home market but the best bridge to another one, and that
             bridge is built through trusted relationships, not pitches.
           </p>
-          <p className="text-white/45 text-sm mt-6">For agency owners and marketing professionals. Every quote links to its original source.</p>
+          <p className="text-white/60 text-sm mt-6">For agency owners and marketing professionals. Every quote links to its original source.</p>
         </div>
       </section>
 
@@ -176,9 +178,9 @@ export default function RegionalMarketingPage() {
             {appearances.map((a) => (
               <li key={a.href}>
                 <a href={a.href} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 py-3.5 group">
-                  <span className="text-xs font-semibold text-white/40 w-16 shrink-0 mt-1">{a.date}</span>
+                  <span className="text-xs font-semibold text-white/55 w-16 shrink-0 mt-1">{a.date}</span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold text-white/45 mb-0.5">{a.outlet} · {a.role}</p>
+                    <p className="text-xs font-semibold text-white/60 mb-0.5">{a.outlet} · {a.role}</p>
                     <p className="text-white group-hover:text-blueprint-cyan transition-colors leading-snug">{a.what}</p>
                   </div>
                   <span className="text-white/30 group-hover:text-blueprint-cyan shrink-0">↗</span>
@@ -211,16 +213,10 @@ export default function RegionalMarketingPage() {
             Interested in joining a network of independent agencies, or in a conversation about expanding into
             Southeast Asia?
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="https://samaalliance.com" target="_blank" rel="noopener noreferrer"
-              className="bg-[#0052cc] text-white font-semibold text-sm px-6 py-2.5 rounded-full hover:bg-[#0047b3] transition-colors">
-              Visit SAMA ↗
-            </a>
-            <a href="mailto:chanleong@skribble.me?subject=SAMA enquiry"
-              className="border border-white/30 text-white font-semibold text-sm px-6 py-2.5 rounded-full hover:border-white/60 transition-colors">
-              Email Teng Chan Leong
-            </a>
-          </div>
+          <HStack gap={4} wrap="wrap">
+            <Button href="https://samaalliance.com" target="_blank" rel="noopener noreferrer" variant="primary" size="lg" label="Visit SAMA ↗" />
+            <Button href="mailto:chanleong@skribble.me?subject=SAMA enquiry" size="lg" label="Email Teng Chan Leong" />
+          </HStack>
         </div>
       </section>
     </PageShell>

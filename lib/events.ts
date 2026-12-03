@@ -493,7 +493,21 @@ export const dateParts = (iso: string) => {
   const d = new Date(iso);
   const f = (o: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat("en-GB", { ...o, timeZone: TZ }).format(d);
-  return { day: f({ day: "2-digit" }), month: f({ month: "short" }).toUpperCase(), year: f({ year: "numeric" }) };
+  return {
+    day: f({ day: "2-digit" }), month: f({ month: "short" }).toUpperCase(), year: f({ year: "numeric" }),
+    weekday: f({ weekday: "short" }).toUpperCase(),
+  };
+};
+
+/** "Today", "Tomorrow", "In 11 days" or "In 3 weeks", counted in Malaysia calendar days. Null once it has started. */
+export const countdown = (iso: string, now = new Date()) => {
+  const day = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(d);
+  const days = Math.round((+new Date(day(new Date(iso))) - +new Date(day(now))) / 86_400_000);
+  if (days < 0) return null;
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  if (days < 21) return `In ${days} days`;
+  return `In ${Math.round(days / 7)} weeks`;
 };
 
 /** Google Calendar "add event" link. */

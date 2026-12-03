@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { Icon } from "@astryxdesign/core/Icon";
 
 export default function PromoCode({ code, note }: { code: string; note?: string }) {
   const [copied, setCopied] = useState(false);
@@ -24,13 +26,7 @@ export default function PromoCode({ code, note }: { code: string; note?: string 
         <span className="font-display font-extrabold text-3xl sm:text-4xl tracking-wider text-white select-all">
           {code}
         </span>
-        <button
-          type="button"
-          onClick={copy}
-          className="shrink-0 text-sm font-semibold text-white bg-catalyst-blue hover:bg-catalyst-blue-l transition-colors rounded-full px-4 py-2"
-        >
-          {copied ? "Copied" : "Copy"}
-        </button>
+        <Button variant="primary" onClick={copy} icon={<Icon icon={copied ? "checkDouble" : "copy"} />} label={copied ? "Copied" : "Copy"} />
       </div>
       <p className="mt-2 text-white/60 text-sm">Enter this code at checkout when you get your pass.</p>
     </div>

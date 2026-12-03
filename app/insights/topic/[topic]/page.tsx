@@ -62,7 +62,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <section className="bg-catalyst-navy py-14">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <p className="text-white/45 text-sm mb-3"><a href="/insights" className="hover:text-blueprint-cyan">Insights</a> / {t.label}</p>
+          <p className="text-white/60 text-sm mb-3"><a href="/insights" className="hover:text-blueprint-cyan">Insights</a> / {t.label}</p>
           <h2 className="text-white text-2xl font-semibold mb-3">{t.title}</h2>
           <p className="text-white/75 text-lg leading-relaxed max-w-3xl">{t.intro}</p>
           <div className="mt-8"><TopicNav active={topic} /></div>

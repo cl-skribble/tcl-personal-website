@@ -1,4 +1,29 @@
+/* Cascade order: Astryx sits between Tailwind's preflight and its utilities, so utility classes still win. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+
+/* The Astryx theme styles bare h1-h6, p and small. This site sizes plain HTML with utilities,
+   so keep preflight's inherit behaviour for raw elements; Astryx components style themselves. */
+@layer components {
+  :where(h1, h2, h3, h4, h5, h6, p, small) {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  /* The Theme wrapper (display: contents) sets 14px text and white; keep the site's body type and colour. */
+  body > [data-astryx-theme] {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+}
 
 @theme {
   /* ── New canonical names ── */
@@ -70,4 +95,14 @@ html {
 
 .glow-pulse {
   animation: glow-pulse 4s ease-in-out infinite;
+}
+
+/* Keyboard focus: one clear ring everywhere (Astryx controls draw their own). */
+@layer base {
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-blueprint-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection { background: rgb(14 165 233 / 0.35); color: #fff; }
 }

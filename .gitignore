@@ -47,3 +47,8 @@ public/videos/resource-conference.mp4
 
 # contains RSVP secret
 /rsvp/READY-TO-PASTE.gs
+
+# Astryx theme editor previews (regenerated)
+/themes/*/preview.*
+/themes/*/sheet*
+/themes/*/*.pictures.json
