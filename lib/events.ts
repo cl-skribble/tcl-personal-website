@@ -12,6 +12,8 @@ export type EventRsvp = {
    * title in the form, plus a notice that name and company are listed. Needs the Apps Script `attendees` feed.
    */
   listAttendees?: boolean;
+  /** With listAttendees: show only guests' companies, never their names (for discreet events). */
+  companiesOnly?: boolean;
 };
 
 export type GalleryPhoto = {
@@ -74,6 +76,41 @@ export type SiteEvent = {
 };
 
 export const events: SiteEvent[] = [
+  {
+    slug: "ledger-finance-roundtable-dec-2026",
+    title: "LEDGER: Finance Roundtable Dinner",
+    tagline:
+      "LEDGER, Leaders, Executives & Decision-makers Gathering for an Evening Roundtable: an intimate early dinner for the financial industry. 15 seats.",
+    description: [
+      "LEDGER stands for Leaders, Executives & Decision-makers Gathering for an Evening Roundtable. It brings together people in banking, investment, capital markets and the services around them.",
+      "Smaller than PROPEL by design: 15 seats, one table, people Chan Leong knows and trusts. Not open networking.",
+      "**How the evening works**",
+      "- 5:00 PM start, before the city traffic builds",
+      "- A short sharing discussion around the table",
+      "- Time to talk properly in a small group",
+      "- Dinner together, wrapping up by 8:00 PM",
+      "**Good to know**",
+      "- Limited to 15 guests, by invitation. Everyone RSVPs for themselves",
+      "- Hosted: there is no charge",
+      "- Only companies are shown on the guest list, never names",
+      "RSVP below to hold your seat. We will confirm on WhatsApp.",
+    ],
+    start: "2026-12-22T17:00:00+08:00",
+    end: "2026-12-22T20:00:00+08:00",
+    timeLabel: "5:00 PM – 8:00 PM · early dinner",
+    venueName: "TRX, Kuala Lumpur (venue to be confirmed)",
+    audience: "Financial industry leaders. By invitation.",
+    fee: "Hosted",
+    rsvp: {
+      required: true,
+      capacity: 15,
+      deadline: "2026-12-20T23:59:59+08:00",
+      maxSeats: 1,
+      listAttendees: true,
+      companiesOnly: true,
+    },
+  },
+
   {
     slug: "propel-property-roundtable-nov-2026",
     title: "PROPEL: Property Roundtable Dinner",

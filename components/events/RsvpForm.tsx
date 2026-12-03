@@ -9,8 +9,8 @@ const field =
 const label = "block text-xs font-semibold uppercase tracking-widest text-white/60 mb-2";
 
 export default function RsvpForm({
-  eventSlug, eventTitle, free = false, maxSeats = 4, listAttendees = false,
-}: { eventSlug: string; eventTitle: string; free?: boolean; maxSeats?: number; listAttendees?: boolean }) {
+  eventSlug, eventTitle, free = false, maxSeats = 4, listAttendees = false, companiesOnly = false,
+}: { eventSlug: string; eventTitle: string; free?: boolean; maxSeats?: number; listAttendees?: boolean; companiesOnly?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
@@ -114,8 +114,17 @@ export default function RsvpForm({
         <label className="flex items-start gap-3 text-[14px] text-white/70 leading-snug cursor-pointer">
           <input type="checkbox" name="showOnPage" value="yes" required className="mt-1 h-4 w-4 accent-[#0ea5e9]" />
           <span>
-            I understand my <strong className="text-white">name and company</strong>{" "}
-            will be listed under &ldquo;Who&apos;s joining&rdquo; on this page. My phone number, email and job title stay private.
+            {companiesOnly ? (
+              <>
+                I understand my <strong className="text-white">company</strong>{" "}
+                will be listed under &ldquo;Who&apos;s joining&rdquo; on this page. My name, phone number, email and job title stay private.
+              </>
+            ) : (
+              <>
+                I understand my <strong className="text-white">name and company</strong>{" "}
+                will be listed under &ldquo;Who&apos;s joining&rdquo; on this page. My phone number, email and job title stay private.
+              </>
+            )}
           </span>
         </label>
       )}

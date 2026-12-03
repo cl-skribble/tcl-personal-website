@@ -82,6 +82,10 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   const past = isPast(e);
   const open = rsvpOpen(e);
   const guests = e.rsvp.listAttendees ? await getAttendees(e.slug) : null;
+  // Discreet events: drop names before anything reaches the page, list each company once.
+  const companies = guests && e.rsvp.companiesOnly
+    ? [...new Set(guests.map((g) => g.company).filter(Boolean))].sort((a, b) => a.localeCompare(b))
+    : null;
   const showTestimonials = past && e.testimonials !== false;
   const testimonials = showTestimonials ? await getTestimonials(e.slug) : [];
 
@@ -118,6 +122,12 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                 </div>
                 {guests.length === 0 ? (
                   <p className="text-white/60 text-[15px]">No guests listed yet. RSVP and be the first.</p>
+                ) : companies ? (
+                  <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
+                    {companies.map((c) => (
+                      <li key={c} className="text-white font-semibold">{c}</li>
+                    ))}
+                  </ul>
                 ) : (
                   <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
                     {guests.map((g, i) => (
@@ -174,6 +184,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                 free={e.fee?.toLowerCase() === "free"}
                 maxSeats={e.rsvp.maxSeats}
                 listAttendees={e.rsvp.listAttendees}
+                companiesOnly={e.rsvp.companiesOnly}
               />
             )}
             {!past && e.rsvp.required && !open && (
