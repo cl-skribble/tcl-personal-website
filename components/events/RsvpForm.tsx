@@ -1,28 +1,44 @@
 "use client";
 
 import { useState } from "react";
+import { Card } from "@astryxdesign/core/Card";
+import { VStack } from "@astryxdesign/core/VStack";
+import { Grid } from "@astryxdesign/core/Grid";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { Selector } from "@astryxdesign/core/Selector";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Button } from "@astryxdesign/core/Button";
 
 type Status = "idle" | "sending" | "confirmed" | "duplicate" | "full" | "error";
 
-const field =
-  "w-full rounded-lg bg-catalyst-navy border border-white/15 px-4 py-3 text-[15px] text-white placeholder:text-white/30 focus:outline-none focus:border-blueprint-cyan focus:ring-1 focus:ring-blueprint-cyan";
-const label = "block text-xs font-semibold uppercase tracking-widest text-white/60 mb-2";
+const seatLabel = (n: number) => (n === 1 ? "1 (just me)" : n === 2 ? "2 (me + 1 guest)" : String(n));
 
 export default function RsvpForm({
   eventSlug, eventTitle, free = false, maxSeats = 4, listAttendees = false, companiesOnly = false,
 }: { eventSlug: string; eventTitle: string; free?: boolean; maxSeats?: number; listAttendees?: boolean; companiesOnly?: boolean }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [form, setForm] = useState({ name: "", phone: "", email: "", company: "", title: "", guests: "1", notes: "", website: "" });
+  const [showOnPage, setShowOnPage] = useState(false);
+  const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (listAttendees && !showOnPage) {
+      setStatus("error");
+      setMessage("Please tick the guest-list box to continue.");
+      return;
+    }
     setStatus("sending");
-    const data = Object.fromEntries(new FormData(e.currentTarget));
     try {
       const res = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, eventSlug }),
+        body: JSON.stringify({ ...form, showOnPage: showOnPage ? "yes" : "", eventSlug }),
       });
       const json = await res.json();
       if (res.ok && json.ok) {
@@ -39,113 +55,87 @@ export default function RsvpForm({
 
   if (status === "confirmed" || status === "duplicate") {
     return (
-      <div className="rounded-2xl border border-blueprint-cyan/40 bg-catalyst-navy-l p-8 text-center" role="status">
-        <div className="font-display font-extrabold uppercase text-3xl text-white">
-          {status === "confirmed" ? "You're in." : "Already registered."}
-        </div>
-        <p className="mt-3 text-white/65 text-[15px]">
-          {status === "confirmed"
-            ? `Your RSVP for ${eventTitle} is recorded. We'll message you on WhatsApp with details closer to the date.`
-            : "We already have an RSVP with these details, so nothing more to do."}
-        </p>
-      </div>
+      <Card padding={8}>
+        <VStack gap={3} hAlign="center">
+          <Heading level={3} justify="center" className="font-display uppercase text-3xl">
+            {status === "confirmed" ? "You're in." : "Already registered."}
+          </Heading>
+          <Text as="p" color="secondary" justify="center">
+            {status === "confirmed"
+              ? `Your RSVP for ${eventTitle} is recorded. We'll message you on WhatsApp with details closer to the date.`
+              : "We already have an RSVP with these details, so nothing more to do."}
+          </Text>
+        </VStack>
+      </Card>
     );
   }
 
   if (status === "full") {
     return (
-      <div className="rounded-2xl border border-white/15 bg-catalyst-navy-l p-8 text-center" role="status">
-        <div className="font-display font-extrabold uppercase text-3xl text-white">Fully booked</div>
-        <p className="mt-3 text-white/65 text-[15px]">
-          All seats are taken. Message us on WhatsApp and we&apos;ll add you to the waitlist.
-        </p>
-      </div>
+      <Card padding={8}>
+        <VStack gap={3} hAlign="center">
+          <Heading level={3} justify="center" className="font-display uppercase text-3xl">Fully booked</Heading>
+          <Text as="p" color="secondary" justify="center">
+            All seats are taken. Message us on WhatsApp and we&apos;ll add you to the waitlist.
+          </Text>
+        </VStack>
+      </Card>
     );
   }
 
+  const consent = companiesOnly
+    ? "I understand my company will be listed under “Who's joining” on this page."
+    : "I understand my name and company will be listed under “Who's joining” on this page.";
+  const consentNote = companiesOnly
+    ? "My name, phone number, email and job title stay private."
+    : "My phone number, email and job title stay private.";
+
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-catalyst-blue/40 bg-catalyst-navy-l p-6 sm:p-8 space-y-5">
-      <div className="font-display font-extrabold uppercase text-2xl text-white">{free ? "Reserve your free seat" : "Reserve your seat"}</div>
+    <Card padding={6}>
+      <form onSubmit={onSubmit} noValidate={false}>
+        <VStack gap={5}>
+          <Heading level={3} className="font-display uppercase text-2xl">
+            {free ? "Reserve your free seat" : "Reserve your seat"}
+          </Heading>
 
-      <div>
-        <label className={label} htmlFor="name">Full name</label>
-        <input id="name" name="name" required maxLength={120} autoComplete="name" className={field} />
-      </div>
+          <TextInput label="Full name" htmlName="name" value={form.name} onChange={set("name")} isRequired autoComplete="name" />
 
-      <div className="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label className={label} htmlFor="phone">WhatsApp number</label>
-          <input id="phone" name="phone" type="tel" required maxLength={25} placeholder="+60 12 345 6789" autoComplete="tel" className={field} />
-        </div>
-        <div>
-          <label className={label} htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" required maxLength={160} autoComplete="email" className={field} />
-        </div>
-      </div>
+          <Grid columns={{ minWidth: 180, repeat: "fit" }} gap={5}>
+            <TextInput label="WhatsApp number" type="tel" htmlName="phone" value={form.phone} onChange={set("phone")}
+              isRequired placeholder="+60 12 345 6789" autoComplete="tel" inputMode="tel" />
+            <TextInput label="Email" type="email" htmlName="email" value={form.email} onChange={set("email")}
+              isRequired autoComplete="email" inputMode="email" />
+          </Grid>
 
-      <div className="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label className={label} htmlFor="company">Company</label>
-          <input id="company" name="company" required={listAttendees} maxLength={160} autoComplete="organization" className={field} />
-        </div>
-        <div>
-          <label className={label} htmlFor="title">Job title</label>
-          <input id="title" name="title" required={listAttendees} maxLength={120} autoComplete="organization-title" className={field} />
-        </div>
-      </div>
+          <Grid columns={{ minWidth: 180, repeat: "fit" }} gap={5}>
+            <TextInput label="Company" htmlName="company" value={form.company} onChange={set("company")}
+              isRequired={listAttendees} isOptional={!listAttendees} autoComplete="organization" />
+            <TextInput label="Job title" htmlName="title" value={form.title} onChange={set("title")}
+              isRequired={listAttendees} isOptional={!listAttendees} autoComplete="organization-title" />
+          </Grid>
 
-      {maxSeats > 1 && (
-        <div>
-          <label className={label} htmlFor="guests">Seats</label>
-          <select id="guests" name="guests" defaultValue="1" className={field}>
-            {Array.from({ length: maxSeats }, (_, i) => i + 1).map((n) => (
-              <option key={n} value={n}>{n === 1 ? "1 (just me)" : n === 2 ? "2 (me + 1 guest)" : n}</option>
-            ))}
-          </select>
-        </div>
-      )}
+          {maxSeats > 1 && (
+            <Selector label="Seats" htmlName="guests" value={form.guests} onChange={(v) => set("guests")(v ?? "1")}
+              options={Array.from({ length: maxSeats }, (_, i) => ({ value: String(i + 1), label: seatLabel(i + 1) }))} />
+          )}
 
-      <div>
-        <label className={label} htmlFor="notes">Anything we should know? (optional)</label>
-        <textarea id="notes" name="notes" rows={3} maxLength={500} className={field} />
-      </div>
+          <TextArea label="Anything we should know?" isOptional htmlName="notes" value={form.notes} onChange={set("notes")}
+            rows={3} maxLength={500} />
 
-      {listAttendees && (
-        <label className="flex items-start gap-3 text-[14px] text-white/70 leading-snug cursor-pointer">
-          <input type="checkbox" name="showOnPage" value="yes" required className="mt-1 h-4 w-4 accent-[#0ea5e9]" />
-          <span>
-            {companiesOnly ? (
-              <>
-                I understand my <strong className="text-white">company</strong>{" "}
-                will be listed under &ldquo;Who&apos;s joining&rdquo; on this page. My name, phone number, email and job title stay private.
-              </>
-            ) : (
-              <>
-                I understand my <strong className="text-white">name and company</strong>{" "}
-                will be listed under &ldquo;Who&apos;s joining&rdquo; on this page. My phone number, email and job title stay private.
-              </>
-            )}
-          </span>
-        </label>
-      )}
+          {listAttendees && (
+            <CheckboxInput label={consent} description={consentNote} value={showOnPage} onChange={setShowOnPage} />
+          )}
 
-      {/* Honeypot: hidden from people, bots fill it in */}
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+          {/* Honeypot: hidden from people, bots fill it in */}
+          <input hidden aria-hidden="true" tabIndex={-1} autoComplete="off" name="website"
+            value={form.website} onChange={(e) => set("website")(e.target.value)} />
 
-      {status === "error" && (
-        <p role="alert" className="text-sm text-red-300">{message}</p>
-      )}
+          {status === "error" && <Banner status="error" title={message} collapsible={false} />}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="w-full bg-catalyst-blue text-white font-semibold text-[15px] px-6 py-3.5 rounded-full hover:bg-catalyst-blue-l transition-colors disabled:opacity-60"
-      >
-        {status === "sending" ? "Sending…" : free ? "Confirm free RSVP" : "Confirm RSVP"}
-      </button>
-    </form>
+          <Button type="submit" variant="primary" size="lg" width="100%" isLoading={status === "sending"}
+            label={free ? "Confirm free RSVP" : "Confirm RSVP"} />
+        </VStack>
+      </form>
+    </Card>
   );
 }

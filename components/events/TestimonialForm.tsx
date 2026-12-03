@@ -1,13 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { Card } from "@astryxdesign/core/Card";
+import { VStack } from "@astryxdesign/core/VStack";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Grid } from "@astryxdesign/core/Grid";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Button } from "@astryxdesign/core/Button";
 import { QUOTE_MAX, hasHan } from "@/lib/testimonials";
 
 type Status = "idle" | "sending" | "received" | "duplicate" | "error";
-
-const field =
-  "w-full rounded-lg bg-catalyst-navy border border-white/15 px-4 py-3 text-[15px] text-white placeholder:text-white/30 focus:outline-none focus:border-blueprint-cyan focus:ring-1 focus:ring-blueprint-cyan";
-const label = "block text-xs font-semibold uppercase tracking-widest text-white/60 mb-2";
 
 const EXAMPLES = [
   { tag: "EN", text: "I left with three ideas I used the very next day." },
@@ -18,17 +25,23 @@ const EXAMPLES = [
 export default function TestimonialForm({ eventSlug, eventTitle }: { eventSlug: string; eventTitle: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
-  const [quote, setQuote] = useState("");
+  const [form, setForm] = useState({ quote: "", name: "", title: "", company: "", website: "" });
+  const [consent, setConsent] = useState(false);
+  const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!consent) {
+      setStatus("error");
+      setMessage("Please tick the box so we can show your feedback.");
+      return;
+    }
     setStatus("sending");
-    const data = Object.fromEntries(new FormData(e.currentTarget));
     try {
       const res = await fetch("/api/testimonial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, eventSlug }),
+        body: JSON.stringify({ ...form, consent: "yes", eventSlug }),
       });
       const json = await res.json();
       if (res.ok && json.ok) {
@@ -45,102 +58,76 @@ export default function TestimonialForm({ eventSlug, eventTitle }: { eventSlug: 
 
   if (status === "received" || status === "duplicate") {
     return (
-      <div className="rounded-2xl border border-blueprint-cyan/40 bg-catalyst-navy-l p-8 sm:p-10 text-center" role="status">
-        <div className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-white">
-          Thank you <span className="text-white/40">·</span> Terima kasih <span className="text-white/40">·</span> <span lang="zh">谢谢</span>
-        </div>
-        <p className="mt-4 text-white/65 text-[15px] max-w-md mx-auto">
-          {status === "received"
-            ? `Your feedback on ${eventTitle} is in. It will appear on the event page once it has been reviewed.`
-            : "We already have feedback from you for this event, so nothing more to do."}
-        </p>
-      </div>
+      <Card padding={8}>
+        <VStack gap={4} hAlign="center">
+          <Heading level={3} justify="center" className="font-display uppercase text-3xl sm:text-4xl">
+            Thank you · Terima kasih · <span lang="zh">谢谢</span>
+          </Heading>
+          <Text as="p" color="secondary" justify="center">
+            {status === "received"
+              ? `Your feedback on ${eventTitle} is in. It will appear on the event page once it has been reviewed.`
+              : "We already have feedback from you for this event, so nothing more to do."}
+          </Text>
+        </VStack>
+      </Card>
     );
   }
 
-  const left = QUOTE_MAX - quote.length;
-
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-catalyst-blue/40 bg-catalyst-navy-l p-6 sm:p-8 space-y-6">
-      {/* Language notice: make it obvious all three are welcome */}
-      <div className="rounded-xl border border-blueprint-cyan/30 bg-blueprint-cyan/[0.06] p-4 sm:p-5">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-blueprint-cyan mb-2">Any language is fine</p>
-        <ul className="space-y-1 text-[14px] text-white/80 leading-snug">
-          <li>Write in English, Bahasa Melayu or Chinese, whichever feels natural.</li>
-          <li>Boleh tulis dalam Bahasa Melayu, English atau Cina.</li>
-          <li lang="zh">可以用中文、英文或马来文填写，我们会按原文展示。</li>
-        </ul>
-      </div>
+    <Card padding={6}>
+      <form onSubmit={onSubmit}>
+        <VStack gap={6}>
+          {/* Language notice: make it obvious all three are welcome */}
+          <Banner status="info" title="Any language is fine" collapsible={false}
+            description={
+              <VStack gap={1}>
+                <Text>Write in English, Bahasa Melayu or Chinese, whichever feels natural.</Text>
+                <Text>Boleh tulis dalam Bahasa Melayu, English atau Cina.</Text>
+                <Text><span lang="zh">可以用中文、英文或马来文填写，我们会按原文展示。</span></Text>
+              </VStack>
+            } />
 
-      <div>
-        <label className={label} htmlFor="quote">Your one-line feedback</label>
-        <p className="-mt-1 mb-3 text-[13px] text-white/45">
-          Maklum balas satu ayat <span className="text-white/25">·</span> <span lang="zh">一句话感想</span>
-        </p>
-        <textarea
-          id="quote" name="quote" required rows={3} maxLength={QUOTE_MAX}
-          value={quote} onChange={(e) => setQuote(e.target.value)}
-          lang={hasHan(quote) ? "zh" : undefined}
-          placeholder="What stayed with you from the session?"
-          className={`${field} text-[17px] leading-relaxed resize-none`}
-        />
-        <div className="mt-2 flex items-start justify-between gap-4">
-          <div className="flex flex-wrap gap-2" aria-label="Examples">
-            {EXAMPLES.map((x) => (
-              <button
-                key={x.tag} type="button"
-                onClick={() => setQuote(x.text)}
-                title={`Use example: ${x.text}`}
-                className="text-[12px] text-white/50 border border-white/10 rounded-full px-3 py-1 hover:border-white/30 hover:text-white/80 transition-colors"
-              >
-                <span className="font-semibold text-blueprint-cyan mr-1.5">{x.tag}</span>
-                <span lang={x.tag === "中文" ? "zh" : undefined}>{x.text.length > 26 ? `${x.text.slice(0, 26)}…` : x.text}</span>
-              </button>
-            ))}
-          </div>
-          <span className={`shrink-0 text-xs tabular-nums ${left < 20 ? "text-amber-300" : "text-white/40"}`}>{left}</span>
-        </div>
-      </div>
+          <VStack gap={2}>
+            <TextArea
+              label="Your one-line feedback"
+              description="Maklum balas satu ayat · 一句话感想"
+              htmlName="quote" isRequired rows={3} maxLength={QUOTE_MAX}
+              value={form.quote} onChange={set("quote")}
+              placeholder="What stayed with you from the session?"
+              hasSpellCheck={!hasHan(form.quote)}
+            />
+            <HStack gap={2} wrap="wrap">
+              {EXAMPLES.map((x) => (
+                <Button key={x.tag} size="sm" variant="secondary" onClick={() => set("quote")(x.text)}
+                  tooltip={`Use example: ${x.text}`}
+                  label={`${x.tag} · ${x.text.length > 26 ? `${x.text.slice(0, 26)}…` : x.text}`} />
+              ))}
+            </HStack>
+          </VStack>
 
-      <div>
-        <label className={label} htmlFor="name">Full name</label>
-        <input id="name" name="name" required maxLength={120} autoComplete="name" className={field} />
-      </div>
+          <TextInput label="Full name" htmlName="name" value={form.name} onChange={set("name")} isRequired autoComplete="name" />
 
-      <div className="grid sm:grid-cols-2 gap-5">
-        <div>
-          <label className={label} htmlFor="title">Job title</label>
-          <input id="title" name="title" required maxLength={120} autoComplete="organization-title" placeholder="e.g. Head of Marketing" className={field} />
-        </div>
-        <div>
-          <label className={label} htmlFor="company">Company</label>
-          <input id="company" name="company" required maxLength={160} autoComplete="organization" className={field} />
-        </div>
-      </div>
+          <Grid columns={{ minWidth: 180, repeat: "fit" }} gap={5}>
+            <TextInput label="Job title" htmlName="title" value={form.title} onChange={set("title")} isRequired
+              autoComplete="organization-title" placeholder="e.g. Head of Marketing" />
+            <TextInput label="Company" htmlName="company" value={form.company} onChange={set("company")} isRequired
+              autoComplete="organization" />
+          </Grid>
 
-      <label className="flex items-start gap-3 text-[14px] text-white/70 leading-snug cursor-pointer">
-        <input type="checkbox" name="consent" value="yes" required className="mt-1 h-4 w-4 accent-[#0ea5e9]" />
-        <span>
-          You may show my feedback with my <strong className="text-white">name, job title and company</strong>{" "}on
-          tengchanleong.com and in materials about Chan Leong&apos;s events.
-        </span>
-      </label>
+          <CheckboxInput
+            label="You may show my feedback with my name, job title and company"
+            description="On tengchanleong.com and in materials about Chan Leong's events."
+            value={consent} onChange={setConsent} />
 
-      {/* Honeypot: hidden from people, bots fill it in */}
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+          {/* Honeypot: hidden from people, bots fill it in */}
+          <input hidden aria-hidden="true" tabIndex={-1} autoComplete="off" name="website"
+            value={form.website} onChange={(e) => set("website")(e.target.value)} />
 
-      {status === "error" && <p role="alert" className="text-sm text-red-300">{message}</p>}
+          {status === "error" && <Banner status="error" title={message} collapsible={false} />}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="w-full bg-catalyst-blue text-white font-semibold text-[15px] px-6 py-3.5 rounded-full hover:bg-catalyst-blue-l transition-colors disabled:opacity-60"
-      >
-        {status === "sending" ? "Sending…" : "Send feedback"}
-      </button>
-    </form>
+          <Button type="submit" variant="primary" size="lg" width="100%" isLoading={status === "sending"} label="Send feedback" />
+        </VStack>
+      </form>
+    </Card>
   );
 }
