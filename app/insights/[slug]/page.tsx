@@ -140,7 +140,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <article className="bg-catalyst-navy">
         {/* Byline */}
         <div className="max-w-3xl mx-auto px-6 lg:px-8 pt-10">
-          <nav aria-label="Breadcrumb" className="text-white/45 text-sm mb-6">
+          <nav aria-label="Breadcrumb" className="text-white/60 text-sm mb-6">
             <a href="/insights" className="hover:text-blueprint-cyan">Insights</a>
             <span className="mx-2">/</span>
             <a href={`/insights/topic/${a.topics[0]}`} className="hover:text-blueprint-cyan">{primary.label}</a>
@@ -153,7 +153,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <a href="/#about" rel="author" className="hover:text-blueprint-cyan">Teng Chan Leong</a>
               </p>
               <p className="text-white/50">CEO, Skribble Group · Founder, SAMA</p>
-              <p className="text-white/40 mt-0.5">
+              <p className="text-white/55 mt-0.5">
                 <time dateTime={a.published}>{fmtArticleDate(a.published)}</time> · {readingMinutes(a)} min read
               </p>
               {a.digestDate && (
@@ -293,7 +293,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
 
-          <p className="text-white/35 text-xs">
+          <p className="text-white/55 text-xs">
             Written with AI assistance from Chan Leong&apos;s own talks, notes and posts.
             {a.event && <> Related event: <a href={`/events/${a.event}`} className="underline hover:text-blueprint-cyan">see photos and details</a>.</>}
           </p>

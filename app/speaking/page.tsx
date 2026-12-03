@@ -4,6 +4,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageShell from "@/components/events/PageShell";
 import VideoCard from "@/components/speaking/VideoCard";
+import Topics from "@/components/speaking/Topics";
+import Faq from "@/components/speaking/Faq";
+import SectionHeading from "@/components/SectionHeading";
 import { SITE_URL, jsonLdString } from "@/lib/site";
 import {
   BOOKING_EMAIL, SPEAKING_FEE, bookingHref, faqs, formats, keynotes,
@@ -24,6 +27,7 @@ const sections = [
   { id: "reel",    label: "Speaking Reel" },
   { id: "why",     label: "Why Book" },
   { id: "stages",  label: "Past Stages" },
+  { id: "formats", label: "Formats & Fees" },
   { id: "faq",     label: "FAQ" },
 ];
 
@@ -39,15 +43,6 @@ const proof = [
   { stat: "40U40", label: "Prestige Malaysia 40 Under 40, 2024" },
   { stat: "AOTY", label: "Agency Leader of the Year, Bronze, 2023" },
 ];
-
-function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <>
-      <p className="text-blueprint-cyan text-xs font-semibold uppercase tracking-[0.2em] mb-3">{eyebrow}</p>
-      <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-white mb-8">{title}</h2>
-    </>
-  );
-}
 
 function BookButton({ label = "Book Chan Leong", isFullOnMobile = false }: { label?: string; isFullOnMobile?: boolean }) {
   return (
@@ -104,7 +99,7 @@ export default function SpeakingPage() {
       </nav>
 
       {/* ── About: photo, bio, quick facts ── */}
-      <section id="about" className="scroll-mt-28 bg-catalyst-navy py-16">
+      <section id="about" className="scroll-mt-28 bg-catalyst-navy py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 grid md:grid-cols-[2fr_3fr] gap-10 items-start">
           <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-white/10">
             <Image src="/images/profile.jpg" alt="Teng Chan Leong" fill priority
@@ -149,10 +144,10 @@ export default function SpeakingPage() {
             <dl className="rounded-2xl border border-white/10 bg-catalyst-navy-l divide-y divide-white/10 mb-8">
               {facts.map((f) => (
                 <div key={f.label} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 px-5 py-4">
-                  <dt className="text-white/45 text-xs font-semibold uppercase tracking-wider sm:w-32 shrink-0">{f.label}</dt>
+                  <dt className="text-white/60 text-xs font-semibold uppercase tracking-wider sm:w-32 shrink-0">{f.label}</dt>
                   <dd>
                     <span className="text-white font-semibold">{f.value}</span>
-                    {f.note && <span className="text-white/45 text-sm"> {f.note}</span>}
+                    {f.note && <span className="text-white/60 text-sm"> {f.note}</span>}
                   </dd>
                 </div>
               ))}
@@ -176,46 +171,21 @@ export default function SpeakingPage() {
       </section>
 
       {/* ── Speech topics ── */}
-      <section id="topics" className="scroll-mt-28 bg-catalyst-navy py-16">
+      <section id="topics" className="scroll-mt-28 bg-catalyst-navy py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <SectionHeading eyebrow="Signature Keynotes" title="Speech Topics" />
-          <div className="space-y-4">
-            {keynotes.map((k) => (
-              <details key={k.title} className="group rounded-2xl border border-white/10 bg-catalyst-navy-l open:border-blueprint-cyan/40 transition-colors">
-                <summary className="list-none cursor-pointer p-6 flex items-start justify-between gap-6">
-                  <div>
-                    <p className="text-blueprint-cyan text-xs font-semibold uppercase tracking-widest mb-2">{k.tag}</p>
-                    <h3 className="text-white text-xl font-bold leading-snug">{k.title}</h3>
-                    <p className="text-white/55 mt-1">{k.tagline}</p>
-                  </div>
-                  <span className="shrink-0 text-blueprint-cyan text-sm font-semibold mt-6 whitespace-nowrap">
-                    <span className="group-open:hidden">Read more +</span>
-                    <span className="hidden group-open:inline">Close −</span>
-                  </span>
-                </summary>
-                <div className="px-6 pb-6 -mt-2">
-                  <p className="text-white/65 text-sm leading-relaxed mb-4 max-w-3xl">{k.summary}</p>
-                  <p className="text-white/45 text-xs font-semibold uppercase tracking-wider mb-2">Audiences will learn</p>
-                  <ul className="space-y-1.5">
-                    {k.takeaways.map((t) => (
-                      <li key={t} className="flex items-start gap-2 text-sm text-white/75">
-                        <span className="w-1 h-1 rounded-full bg-blueprint-cyan mt-2 shrink-0" />
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </details>
+          <Topics keynotes={keynotes} />
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <span className="text-white/60 text-xs font-semibold uppercase tracking-[0.18em] mr-2">Also speaks on</span>
+            {topics.map((t) => (
+              <span key={t} className="rounded-full border border-white/15 px-3 py-1 text-xs text-white/70">{t}</span>
             ))}
           </div>
-          <p className="text-white/45 text-sm mt-6">
-            Also available on: {topics.join(" · ")}.
-          </p>
         </div>
       </section>
 
       {/* ── Speaking reel ── */}
-      <section id="reel" className="scroll-mt-28 bg-catalyst-navy py-16 border-t border-white/10">
+      <section id="reel" className="scroll-mt-28 bg-catalyst-navy py-20 border-t border-white/10">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <SectionHeading eyebrow="Watch" title="Speaking Reel" />
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-start">
@@ -225,7 +195,7 @@ export default function SpeakingPage() {
       </section>
 
       {/* ── Why people book ── */}
-      <section id="why" className="scroll-mt-28 bg-catalyst-navy-l py-16 border-y border-white/10">
+      <section id="why" className="scroll-mt-28 bg-catalyst-navy-l py-20 border-y border-white/10">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <SectionHeading eyebrow="Why People Book" title="Why Book Chan Leong" />
           <div className="grid md:grid-cols-3 gap-8 mb-10">
@@ -242,7 +212,7 @@ export default function SpeakingPage() {
       </section>
 
       {/* ── Past stages ── */}
-      <section id="stages" className="scroll-mt-28 bg-catalyst-navy py-16">
+      <section id="stages" className="scroll-mt-28 bg-catalyst-navy py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <SectionHeading eyebrow="On Stage" title="Past Stages" />
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -258,7 +228,7 @@ export default function SpeakingPage() {
           </div>
 
           <div className="mt-12">
-            <p className="text-white/45 text-xs font-semibold uppercase tracking-wider mb-5">Past Engagements</p>
+            <p className="text-white/60 text-xs font-semibold uppercase tracking-wider mb-5">Past Engagements</p>
             <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 text-sm text-white/65">
               {pastEngagements.map((e) => (
                 <li key={e} className="flex items-start gap-2">
@@ -269,42 +239,55 @@ export default function SpeakingPage() {
             </ul>
           </div>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {formats.map((f) => (
-              <div key={f.name} className="rounded-2xl border border-white/10 bg-catalyst-navy-l p-5">
-                <h3 className="text-white font-bold mb-1">{f.name}</h3>
-                <p className="text-white/60 text-sm leading-relaxed">{f.detail}</p>
+        </div>
+      </section>
+
+      {/* ── Formats & fees ── */}
+      <section id="formats" className="scroll-mt-28 bg-catalyst-navy-l py-20 border-y border-white/10">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <SectionHeading eyebrow="Formats & Fees" title="How Chan Leong Can Join You"
+            intro="Every session is tailored to the room. Pick the format that fits your event; the fee follows the format, location and date." />
+          <div className="grid gap-8 lg:grid-cols-[3fr_2fr] items-start">
+            <ol className="divide-y divide-white/10 border-y border-white/10">
+              {formats.map((f, i) => (
+                <li key={f.name} className="grid grid-cols-[3rem_1fr] gap-4 py-5">
+                  <span aria-hidden="true" className="font-display font-extrabold text-2xl text-blueprint-cyan/60 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-white font-bold text-lg">{f.name}</h3>
+                    <p className="text-white/65 text-[15px] leading-relaxed mt-1">{f.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <aside className="lg:sticky lg:top-32 rounded-2xl border border-catalyst-blue/60 bg-gradient-to-br from-catalyst-blue/30 to-catalyst-navy p-7">
+              <p className="text-blueprint-cyan text-xs font-semibold uppercase tracking-[0.2em] mb-3">Speaking fee</p>
+              <p className="font-display font-extrabold text-5xl text-white leading-none">From {SPEAKING_FEE}</p>
+              <p className="text-white/70 mt-2">per engagement</p>
+              <ul className="mt-6 space-y-2 text-sm text-white/75">
+                {["Quoted by format, length, location and date", "Travel from Kuala Lumpur quoted separately", "Virtual sessions available across time zones"].map((t) => (
+                  <li key={t} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blueprint-cyan" />{t}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7">
+                <BookButton label="Get a quote" isFullOnMobile />
               </div>
-            ))}
-            <div className="rounded-2xl border border-catalyst-blue/50 bg-catalyst-blue/15 p-5">
-              <p className="text-blueprint-cyan text-xs font-semibold uppercase tracking-widest mb-1">Fee</p>
-              <p className="text-white font-bold text-xl">From {SPEAKING_FEE}</p>
-              <p className="text-white/60 text-sm">per engagement. Quoted by format, location and date.</p>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
       {/* ── FAQ ── */}
-      <section id="faq" className="scroll-mt-28 bg-catalyst-navy py-16 border-t border-white/10">
+      <section id="faq" className="scroll-mt-28 bg-catalyst-navy py-20 border-t border-white/10">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <SectionHeading eyebrow="Planning" title="Frequently Asked Questions" />
-          <div className="divide-y divide-white/10 border-y border-white/10">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-white font-semibold">
-                  {f.q}
-                  <span className="text-blueprint-cyan transition-transform group-open:rotate-45 text-xl leading-none">+</span>
-                </summary>
-                <p className="text-white/65 text-sm leading-relaxed mt-3">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <Faq items={faqs} />
         </div>
       </section>
 
       {/* ── Booking CTA ── */}
-      <section id="book" className="scroll-mt-28 bg-catalyst-blue py-16">
+      <section id="book" className="scroll-mt-28 bg-catalyst-blue py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div>
             <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-white mb-3">Bring Chan Leong to Your Event</h2>
@@ -314,7 +297,7 @@ export default function SpeakingPage() {
           </div>
           <div className="flex flex-col gap-3 shrink-0">
             <a href={bookingHref}
-              className="inline-flex justify-center bg-white text-catalyst-blue font-bold text-sm px-6 py-4 rounded-2xl hover:bg-warm-white transition-colors">
+              className="inline-flex justify-center bg-white text-catalyst-blue font-bold px-7 py-4 rounded-full shadow-lg shadow-black/20 transition-all hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               Send a speaking inquiry →
             </a>
             <p className="text-white/70 text-xs text-center">or email {BOOKING_EMAIL}</p>

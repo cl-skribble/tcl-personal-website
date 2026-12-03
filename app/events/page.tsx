@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/events/PageShell";
 import EventCard from "@/components/events/EventCard";
-import { splitEvents } from "@/lib/events";
+import SectionHeading from "@/components/SectionHeading";
+import { getAttendees } from "@/lib/attendees";
+import { splitEvents, type SiteEvent } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Events | Teng Chan Leong",
@@ -11,17 +13,27 @@ export const metadata: Metadata = {
 // Re-evaluate upcoming vs past at most once an hour.
 export const revalidate = 3600;
 
-export default function EventsPage() {
+/** Seats taken, for events with a capacity and a public guest list; null when unknown. */
+async function seatsTaken(e: SiteEvent) {
+  if (!e.rsvp.capacity || !e.rsvp.listAttendees) return null;
+  const guests = await getAttendees(e.slug);
+  return guests ? guests.reduce((n, g) => n + g.seats, 0) : null;
+}
+
+export default async function EventsPage() {
   const { upcoming, past } = splitEvents();
+  const taken = await Promise.all(upcoming.map(seatsTaken));
+  const plural = (n: number) => `${n} ${n === 1 ? "event" : "events"}`;
 
   return (
     <PageShell eyebrow="Sessions · Talks · Workshops" title={<>Events</>}>
-      <section className="bg-catalyst-navy py-16">
+      <section className="bg-catalyst-navy py-20">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <h2 className="font-display font-extrabold uppercase text-3xl text-white mb-8">Upcoming</h2>
+          <SectionHeading eyebrow="Coming up" title="Upcoming" aside={upcoming.length ? plural(upcoming.length) : undefined}
+            intro="Small rooms, real conversations. Most sessions are invite-only or capped, so RSVP early." />
           {upcoming.length ? (
-            <div className="space-y-5">
-              {upcoming.map((e) => <EventCard key={e.slug} event={e} />)}
+            <div className="space-y-6">
+              {upcoming.map((e, i) => <EventCard key={e.slug} event={e} seatsTaken={taken[i]} />)}
             </div>
           ) : (
             <p className="text-white/55">Nothing scheduled right now. Check back soon.</p>
@@ -30,9 +42,9 @@ export default function EventsPage() {
       </section>
 
       {past.length > 0 && (
-        <section className="bg-catalyst-navy py-16 border-t border-white/10">
+        <section className="bg-catalyst-navy-l/40 py-20 border-t border-white/10">
           <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <h2 className="font-display font-extrabold uppercase text-3xl text-white/70 mb-8">Past</h2>
+            <SectionHeading eyebrow="Archive" title="Past" muted aside={plural(past.length)} />
             <div className="space-y-5">
               {past.map((e) => <EventCard key={e.slug} event={e} past />)}
             </div>

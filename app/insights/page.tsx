@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/events/PageShell";
+import SectionHeading from "@/components/SectionHeading";
 import ArticleCard from "@/components/insights/ArticleCard";
 import TopicNav from "@/components/insights/TopicNav";
 import { sortedArticles } from "@/lib/insights";
@@ -56,7 +57,10 @@ export default function InsightsPage() {
           </div>
         </div>
       </section>
-      <section className="bg-catalyst-navy pb-24">
+      <section className="bg-catalyst-navy pt-6 pb-24">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <SectionHeading eyebrow="Latest" title="All articles" aside={`${list.length} ${list.length === 1 ? "article" : "articles"}`} />
+        </div>
         <div className="max-w-5xl mx-auto px-6 lg:px-8 grid gap-6 sm:grid-cols-2">
           {list.map((a) => <ArticleCard key={a.slug} a={a} />)}
         </div>

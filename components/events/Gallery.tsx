@@ -72,7 +72,7 @@ export default function Gallery({ photos, title }: { photos: GalleryPhoto[]; tit
             </div>
             <p className="mt-4 text-center text-sm text-white/75">
               {current.caption ?? current.alt}
-              <span className="ml-3 text-white/40 tabular-nums">{(open ?? 0) + 1} / {photos.length}</span>
+              <span className="ml-3 text-white/55 tabular-nums">{(open ?? 0) + 1} / {photos.length}</span>
             </p>
 
             <span className="absolute right-4 top-4">
