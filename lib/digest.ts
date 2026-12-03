@@ -13,6 +13,86 @@ const cards = (slug: string, alts: string[]) =>
   alts.map((alt, i) => ({ src: `/digest/${slug}/${slug}-${String(i + 1).padStart(2, "0")}.jpg`, alt }));
 
 export const digestArticles: Article[] = [
+  {
+    slug: "occams-razor",
+    title: "Occam's Razor: Start With the Simplest Explanation",
+    seoTitle: "Occam's Razor: A Mental Model for Leaders",
+    description:
+      "Occam's razor: start with the explanation that needs the fewest assumptions. Where it comes from, what Ockham actually wrote, and how agencies can use it.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-03",
+    digestDate: "2026-12-03",
+    summary:
+      "Occam's razor says that when several explanations fit the facts, start with the one that needs the fewest assumptions. It is named after William of Ockham, a 14th-century English friar, who wrote that \"plurality should not be posited without necessity.\" The simplest explanation isn't always right, but it is the best place to start checking.",
+    takeaways: [
+      "Occam's razor: of the explanations that fit the facts, test the one with the fewest assumptions first.",
+      "It is named after William of Ockham, a 14th-century English friar and philosopher.",
+      "The famous wording \"entities must not be multiplied beyond necessity\" came from later writers, not Ockham himself.",
+      "Simple doesn't mean always right. It means start there, and add assumptions only when the facts demand them.",
+      "In agencies, check the basics (the offer, the link, the audience) before building a complex theory.",
+    ],
+    carousel: cards("occams-razor", [
+      "Card 1 of 6. Photo of Chan Leong. Mental models for leaders: Occam's razor. The simplest explanation that fits the facts usually wins.",
+      "Card 2 of 6. The idea: simple beats clever. The trap: \"it must be a complex mix of factors.\" The fix: start with the explanation that needs the fewest assumptions.",
+      "Card 3 of 6. The origin: 1300s. Named after William of Ockham, a 14th-century English friar who argued for explaining things without needless assumptions. The famous phrasing, \"entities should not be multiplied beyond necessity\", came from later writers, not Ockham himself.",
+      "Card 4 of 6. In agencies: fewer assumptions, better calls. Sales dropped: check tracking before blaming the market. The campaign flopped: was the offer clear? Start there. The client is unhappy: ask them before guessing.",
+      "Card 5 of 6. Try it this week: cut the extra story. One, list every explanation for a problem you have. Two, count the assumptions each one needs. Three, test the simplest one first.",
+      "Card 6 of 6. Remember: fewest assumptions first. After William of Ockham (1300s). Which problem are you overcomplicating right now? Chan Leong, CEO, Speaker, Builder.",
+    ]),
+    body: [
+      { type: "p", text: "Sales drop overnight. Within an hour, the team has three theories: the algorithm changed, the economy is softening, a competitor launched something." },
+      { type: "p", text: "Then someone clicks through the site and finds the checkout link is broken. That's a hypothetical, but most teams have lived a version of it. Occam's razor is the habit that finds the broken link first." },
+
+      { type: "h2", text: "What is Occam's razor?" },
+      { type: "p", text: "Occam's razor is a problem-solving principle: when several explanations fit the facts, start with the one that needs the **fewest assumptions**. Every extra assumption is another thing that has to be true, and another place your explanation can be wrong." },
+      { type: "p", text: "It's often shortened to \"the simplest explanation is usually right\". That's a useful slogan, but the more precise version is better: don't add complexity you don't need to explain what you're seeing." },
+
+      { type: "h2", text: "Where does Occam's razor come from?" },
+      { type: "p", text: "It's named after **William of Ockham** (c. 1287–1347), an English Franciscan friar and philosopher. Ockham used the principle so often and so sharply that it became attached to his name. One way he put it, in Latin, was pluralitas non est ponenda sine necessitate: \"plurality should not be posited without necessity.\"" },
+      { type: "p", text: "The best-known wording, \"entities must not be multiplied beyond necessity\", isn't Ockham's. Historians have traced it to the 17th-century Irish Franciscan John Punch, who called it a common saying of the scholastics. The name \"Occam's razor\" itself came centuries after Ockham died." },
+
+      { type: "h2", text: "Why does it work?" },
+      { type: "p", text: "Each assumption carries a chance of being wrong, and those chances stack up. An explanation that needs five things to be true is usually less likely than one that needs one. Simple explanations are also faster and cheaper to test, so starting there saves time even when they turn out to be wrong." },
+      { type: "p", text: "Doctors learn a version of this: \"when you hear hoofbeats, think horses, not zebras.\" Common causes are common. Rare ones exist, but you rule out the likely ones first." },
+
+      { type: "h2", text: "How does it apply in marketing and agencies?" },
+      { type: "p", text: "Agencies are full of clever people, which makes it tempting to reach for clever explanations. When something goes wrong, check the basics before writing the ten-page theory:" },
+      { type: "ul", items: [
+        "**A campaign flops.** Was the offer clear? Did the link work? Did the right people actually see it?",
+        "**Sales or leads drop.** Is the tracking still firing? Did a form, page or payment step break?",
+        "**A client goes quiet.** Before guessing at politics or budget cuts, ask them. They may simply be busy.",
+        "**A pitch is lost.** Was the price or the timing wrong before you assume the creative missed?",
+      ] },
+      { type: "p", text: "It pairs well with [Hanlon's razor](/insights/hanlons-razor): don't assume malice when a mistake explains it, and don't assume a complex cause when a simple one does." },
+
+      { type: "h2", text: "How do you practise Occam's razor?" },
+      { type: "ol", items: [
+        "Pick one problem you're trying to explain right now.",
+        "List every explanation the team has offered.",
+        "Count the assumptions each one needs to be true.",
+        "Test the one with the fewest assumptions first. Add more only when the facts demand it.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "p", text: "The biggest is treating the razor as proof. The simplest explanation isn't always right; it's just the best place to start. If the facts rule it out, move on to the next one." },
+      { type: "p", text: "The second is oversimplifying: picking an explanation that's simple because it ignores some of the facts. The razor only chooses between explanations that **fit all the facts**. A simple story that leaves out half the evidence isn't simpler, it's incomplete." },
+
+      { type: "h2", text: "Which problem are you overcomplicating right now?" },
+      { type: "p", text: "Pick one this week. List the explanations, count the assumptions, and check the simplest one first. You may find the broken link before the big theory." },
+    ],
+    faq: [
+      { q: "What is Occam's razor?", a: "It's the principle that when several explanations fit the facts, you should start with the one that needs the fewest assumptions." },
+      { q: "Who came up with Occam's razor?", a: "It's named after William of Ockham, a 14th-century English friar and philosopher who used the principle often. The popular wording \"entities must not be multiplied beyond necessity\" came from later writers." },
+      { q: "Does Occam's razor mean the simplest answer is always right?", a: "No. It tells you which explanation to test first. If the facts rule out the simple explanation, you move on to more complex ones." },
+      { q: "How can agencies use Occam's razor?", a: "When a campaign underperforms or a client goes quiet, check the basics first: the offer, the links and tracking, the audience, or simply ask the client, before building a complex theory." },
+    ],
+    sources: [
+      { label: "Encyclopaedia Britannica, \"Occam's razor\"", href: "https://www.britannica.com/topic/Occams-razor" },
+      { label: "Stanford Encyclopedia of Philosophy, \"Simplicity\"", href: "https://plato.stanford.edu/entries/simplicity/" },
+      { label: "W. M. Thorburn, \"The Myth of Occam's Razor\", Mind (1918)", href: "https://en.wikisource.org/wiki/The_Myth_of_Occam%27s_Razor" },
+    ],
+    keywords: ["Occam's razor", "Ockham's razor", "William of Ockham", "law of parsimony", "simplest explanation", "mental models", "agency leadership", "problem solving"],
+  },
   /* ───────────────────────── First principles thinking ───────────────────────── */
   {
     slug: "first-principles-thinking",
