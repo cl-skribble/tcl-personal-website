@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/events/PageShell";
 import { SITE_URL, jsonLdString } from "@/lib/site";
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
 
 export const metadata: Metadata = {
   title: "Regional Marketing for Independent Agencies | Teng Chan Leong",
@@ -211,16 +213,10 @@ export default function RegionalMarketingPage() {
             Interested in joining a network of independent agencies, or in a conversation about expanding into
             Southeast Asia?
           </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="https://samaalliance.com" target="_blank" rel="noopener noreferrer"
-              className="bg-[#0052cc] text-white font-semibold text-sm px-6 py-2.5 rounded-full hover:bg-[#0047b3] transition-colors">
-              Visit SAMA ↗
-            </a>
-            <a href="mailto:chanleong@skribble.me?subject=SAMA enquiry"
-              className="border border-white/30 text-white font-semibold text-sm px-6 py-2.5 rounded-full hover:border-white/60 transition-colors">
-              Email Teng Chan Leong
-            </a>
-          </div>
+          <HStack gap={4} wrap="wrap">
+            <Button href="https://samaalliance.com" target="_blank" rel="noopener noreferrer" variant="primary" size="lg" label="Visit SAMA ↗" />
+            <Button href="mailto:chanleong@skribble.me?subject=SAMA enquiry" size="lg" label="Email Teng Chan Leong" />
+          </HStack>
         </div>
       </section>
     </PageShell>

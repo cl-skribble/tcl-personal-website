@@ -4,6 +4,7 @@ import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
 import VideoCard from "@/components/speaking/VideoCard";
 import { SPEAKING_FEE, pastEngagements, photos, topics, videos } from "@/lib/speaking";
+import { Button } from "@astryxdesign/core/Button";
 
 /* ── Blueprint: network constellation for upper-right background ── */
 function BlueprintNetwork() {
@@ -123,10 +124,7 @@ export default function Speaking() {
         {/* Link to the full speaker profile */}
         <FadeIn delay={0.1}>
           <div className="mt-12 flex flex-col sm:flex-row sm:items-center gap-4">
-            <a href="/speaking"
-              className="inline-flex justify-center bg-catalyst-blue text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-catalyst-blue-l transition-colors">
-              Speaker profile, topics &amp; fees →
-            </a>
+            <Button href="/speaking" variant="primary" size="lg" label="Speaker profile, topics & fees →" />
             <p className="text-warm-white/45 text-sm">Keynotes from {SPEAKING_FEE} per engagement.</p>
           </div>
         </FadeIn>

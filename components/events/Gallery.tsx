@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Icon } from "@astryxdesign/core/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryPhoto } from "@/lib/events";
 
@@ -73,20 +75,17 @@ export default function Gallery({ photos, title }: { photos: GalleryPhoto[]; tit
               <span className="ml-3 text-white/40 tabular-nums">{(open ?? 0) + 1} / {photos.length}</span>
             </p>
 
-            <button type="button" onClick={close} aria-label="Close"
-              className="absolute right-4 top-4 rounded-full bg-white/10 px-3 py-1.5 text-sm text-white hover:bg-white/20">
-              ✕
-            </button>
+            <span className="absolute right-4 top-4">
+              <IconButton label="Close" icon={<Icon icon="close" />} onClick={close} />
+            </span>
             {photos.length > 1 && (
               <>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous photo"
-                  className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 px-3 py-2 text-xl text-white hover:bg-white/20">
-                  ‹
-                </button>
-                <button type="button" onClick={() => step(1)} aria-label="Next photo"
-                  className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 px-3 py-2 text-xl text-white hover:bg-white/20">
-                  ›
-                </button>
+                <span className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2">
+                  <IconButton label="Previous photo" size="lg" icon={<Icon icon="chevronLeft" />} onClick={() => step(-1)} />
+                </span>
+                <span className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2">
+                  <IconButton label="Next photo" size="lg" icon={<Icon icon="chevronRight" />} onClick={() => step(1)} />
+                </span>
               </>
             )}
           </div>

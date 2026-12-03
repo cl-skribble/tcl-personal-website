@@ -10,6 +10,8 @@ import {
   articles, fmtArticleDate, getArticle, plain, readingMinutes, related, topics, wordCount,
 } from "@/lib/insights";
 import { SITE_URL, jsonLdString } from "@/lib/site";
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
 
 export const dynamicParams = false;
 
@@ -282,17 +284,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   Year (Bronze) at the Agency of the Year Awards 2023 and to Prestige Malaysia&apos;s 40 Under 40, and
                   speaks on regional business, marketing, leadership, digital transformation and AI.
                 </p>
-                <div className="flex flex-wrap gap-3 mt-5">
-                  <a href="/speaking#book" className="bg-catalyst-blue text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-catalyst-blue-l transition-colors">
-                    Invite to speak
-                  </a>
-                  <a href="/press" className="border border-white/25 text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:border-white/60 transition-colors">
-                    Press &amp; interviews
-                  </a>
-                  <a href="https://linkedin.com/in/tengchanleong" target="_blank" rel="noopener noreferrer me" className="border border-white/25 text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:border-white/60 transition-colors">
-                    LinkedIn ↗
-                  </a>
-                </div>
+                <HStack gap={3} wrap="wrap" className="mt-5">
+                  <Button href="/speaking#book" variant="primary" label="Invite to speak" />
+                  <Button href="/press" label="Press & interviews" />
+                  <Button href="https://linkedin.com/in/tengchanleong" target="_blank" rel="noopener noreferrer me" label="LinkedIn ↗" />
+                </HStack>
               </div>
             </div>
           </section>

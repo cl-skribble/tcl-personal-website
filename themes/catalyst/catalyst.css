@@ -448,6 +448,11 @@
     --radius-element: 9999px;
   }
 
+  .astryx-button[data-variant="secondary"] {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
   .astryx-badge[data-variant="neutral"] {
     background-color: var(--color-background-gray);
     color: var(--color-text-gray);

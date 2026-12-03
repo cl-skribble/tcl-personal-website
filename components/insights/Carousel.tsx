@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { Icon } from "@astryxdesign/core/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Slide = { src: string; alt: string };
@@ -45,9 +47,6 @@ export default function Carousel({ slides, title }: { slides: Slide[]; title: st
     };
   }, []);
 
-  const btn =
-    "h-11 w-11 shrink-0 rounded-full border border-white/20 text-white text-lg flex items-center justify-center hover:border-blueprint-cyan hover:text-blueprint-cyan disabled:opacity-30 disabled:hover:border-white/20 disabled:hover:text-white transition-colors";
-
   return (
     <section aria-roledescription="carousel" aria-label={`${title}: carousel cards`}>
       <div
@@ -88,8 +87,8 @@ export default function Carousel({ slides, title }: { slides: Slide[]; title: st
           ))}
         </div>
         <div className="flex gap-2">
-          <button type="button" className={btn} onClick={() => go(index - 1)} disabled={index <= 0} aria-label="Previous card">←</button>
-          <button type="button" className={btn} onClick={() => go(index + 1)} disabled={index >= slides.length - 1} aria-label="Next card">→</button>
+          <IconButton label="Previous card" icon={<Icon icon="chevronLeft" />} onClick={() => go(index - 1)} isDisabled={index <= 0} />
+          <IconButton label="Next card" icon={<Icon icon="chevronRight" />} onClick={() => go(index + 1)} isDisabled={index >= slides.length - 1} />
         </div>
       </div>
     </section>

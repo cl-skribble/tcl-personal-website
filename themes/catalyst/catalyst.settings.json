@@ -55,6 +55,20 @@
       "value": "#0052cc",
       "source": "token",
       "mode": "dark"
+    },
+    {
+      "thing": "background-color",
+      "value": "transparent",
+      "source": "property",
+      "on": "button",
+      "when": "variant:secondary"
+    },
+    {
+      "thing": "border",
+      "value": "1px solid rgba(255, 255, 255, 0.25)",
+      "source": "property",
+      "on": "button",
+      "when": "variant:secondary"
     }
   ],
   "lifted": [],

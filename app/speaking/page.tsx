@@ -1,3 +1,5 @@
+import { Button } from "@astryxdesign/core/Button";
+import { HStack } from "@astryxdesign/core/HStack";
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageShell from "@/components/events/PageShell";
@@ -47,12 +49,11 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
   );
 }
 
-function BookButton({ label = "Book Chan Leong", className = "" }: { label?: string; className?: string }) {
+function BookButton({ label = "Book Chan Leong", isFullOnMobile = false }: { label?: string; isFullOnMobile?: boolean }) {
   return (
-    <a href={bookingHref}
-      className={`inline-flex justify-center items-center bg-catalyst-blue text-white text-sm font-semibold px-6 py-3 rounded-full hover:bg-catalyst-blue-l transition-colors ${className}`}>
-      {label} →
-    </a>
+    <HStack className={isFullOnMobile ? "w-full sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none" : ""}>
+      <Button href={bookingHref} variant="primary" size="lg" label={`${label} →`} />
+    </HStack>
   );
 }
 
@@ -157,7 +158,7 @@ export default function SpeakingPage() {
               ))}
             </dl>
 
-            <BookButton className="w-full sm:w-auto" />
+            <BookButton isFullOnMobile />
           </div>
         </div>
       </section>

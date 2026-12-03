@@ -353,6 +353,10 @@ export const catalystTheme = {
       },
       "base": {
         "--radius-element": "9999px"
+      },
+      "variant:secondary": {
+        "backgroundColor": "transparent",
+        "border": "1px solid rgba(255, 255, 255, 0.25)"
       }
     },
     "badge": {
