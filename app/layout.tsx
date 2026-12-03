@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, jsonLdString } from "@/lib/site";
+import AstryxRoot from "./AstryxRoot";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -125,7 +126,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
         </Script>
-        {children}
+        <AstryxRoot>{children}</AstryxRoot>
       </body>
     </html>
   );

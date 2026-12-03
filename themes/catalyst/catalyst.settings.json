@@ -1,0 +1,62 @@
+{
+  "name": "catalyst",
+  "like": "neutral",
+  "mode": "dark-only",
+  "settings": [
+    {
+      "thing": "neutral",
+      "value": "#0b192c",
+      "source": "dial"
+    },
+    {
+      "thing": "accent",
+      "value": "#0052cc",
+      "source": "dial"
+    },
+    {
+      "thing": "info",
+      "value": "#0ea5e9",
+      "source": "dial"
+    },
+    {
+      "thing": "headings",
+      "value": "heavy",
+      "source": "dial",
+      "axis": "weight"
+    },
+    {
+      "thing": "type",
+      "value": "editorial",
+      "source": "dial"
+    },
+    {
+      "thing": "corners",
+      "value": "large",
+      "source": "dial"
+    },
+    {
+      "thing": "corners",
+      "value": "pill",
+      "source": "dial",
+      "on": "button"
+    },
+    {
+      "thing": "--font-family-body",
+      "value": "var(--font-barlow, Barlow), system-ui, sans-serif",
+      "source": "token"
+    },
+    {
+      "thing": "--font-family-heading",
+      "value": "var(--font-barlow-condensed, 'Barlow Condensed'), system-ui, sans-serif",
+      "source": "token"
+    },
+    {
+      "thing": "--color-accent",
+      "value": "#0052cc",
+      "source": "token",
+      "mode": "dark"
+    }
+  ],
+  "lifted": [],
+  "palette": "398ddf28665039185ba019aa09ccfd166d2d0a4919537a7f1441e5c8ec4e7205"
+}
