@@ -14,6 +14,84 @@ const cards = (slug: string, alts: string[]) =>
 
 export const digestArticles: Article[] = [
   {
+    slug: "high-agency",
+    title: "High Agency: Treat \"Impossible\" as the Start of a Conversation",
+    seoTitle: "High Agency: A Mental Model for Leaders",
+    description:
+      "What agency and high agency mean, where the ideas come from (Bandura, Eric Weinstein, George Mack) and how agency teams can practise high agency every week.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-05",
+    digestDate: "2026-12-05",
+    summary:
+      "Agency is the capacity to act on your life rather than just react to it; psychologist Albert Bandura described people as contributors to their life circumstances, not just products of them. High agency goes further: when someone says something is impossible, a high-agency person treats that as the start of a new line of thinking, not the end of the conversation.",
+    takeaways: [
+      "Agency is acting on your circumstances instead of waiting for them to change.",
+      "Albert Bandura described people as \"contributors to their life circumstances, not just products of them.\"",
+      "Eric Weinstein's test for high agency: does \"impossible\" end the conversation, or start a second dialogue in your mind?",
+      "High agency is not recklessness. It is refusing to treat the first \"no\" as the final answer.",
+      "In agency work it shows up as smaller first steps, new routes around blockers, and learning before being asked.",
+    ],
+    carousel: cards("high-agency", [
+      "Card 1 of 6. Photo of Chan Leong. Mental models for leaders: agency and high agency. Does \"impossible\" end the conversation, or start a new one?",
+      "Card 2 of 6. The idea: act on life, don't wait for it. The trap: \"That's not my job. Someone should fix this.\" The fix: ask what can I do about this, starting today?",
+      "Card 3 of 6. The origin: 2016. Psychologist Albert Bandura described people as contributors to their life circumstances, not just products of them. In 2016, Eric Weinstein named the test for high agency: \"When you're told that something is impossible, is that the end of the conversation, or does that start a second dialogue in your mind?\"",
+      "Card 4 of 6. In agencies: owners, not passengers. \"The client has no budget\": find a smaller first step they can say yes to. A blocker on a project: find another route before you escalate. A new tool nobody knows: learn it this week, then teach the team.",
+      "Card 5 of 6. Try it this week: start the second dialogue. One, write down one thing you've called impossible. Two, list three ways around it, however unlikely. Three, take the smallest one this week.",
+      "Card 6 of 6. Remember: happen to life. After George Mack. What have you accepted as impossible? Chan Leong, CEO, Speaker, Builder.",
+    ]),
+    body: [
+      { type: "p", text: "Two people hear the same word: impossible. One goes home. The other starts asking how." },
+      { type: "p", text: "Same facts, same constraints, different response. That difference has a name: agency. And the version that keeps asking after everyone else has stopped is what people now call high agency." },
+
+      { type: "h2", text: "What is agency?" },
+      { type: "p", text: "Agency is the capacity to act on your life rather than simply react to it. In psychology, the idea is most closely tied to **Albert Bandura**, the Stanford psychologist behind social cognitive theory. He described people as \"contributors to their life circumstances, not just products of them.\"" },
+      { type: "p", text: "Bandura broke agency into a few working parts: setting intentions, thinking ahead about consequences, regulating your own behaviour, and reflecting on whether your actions are working. None of these require unusual talent. They are habits." },
+
+      { type: "h2", text: "What is high agency?" },
+      { type: "p", text: "High agency is agency turned up. The phrase was popularised after the mathematician and investor **Eric Weinstein** described it on The Tim Ferriss Show in 2016. His test is a single question: \"When you're told that something is impossible, is that the end of the conversation, or does that start a second dialogue in your mind?\"" },
+      { type: "p", text: "The writer **George Mack** later turned the idea into a widely shared framework. His shortest description asks whether people are happening to life, or life is happening to them." },
+
+      { type: "h2", text: "Why does it matter?" },
+      { type: "p", text: "Most problems at work don't arrive with a clear owner. A low-agency response waits for someone with more authority, more budget or more time. A high-agency response asks what can be done now, with what is already available. Over months, that difference compounds: the high-agency person tries more things, learns faster and becomes the one others bring problems to." },
+      { type: "p", text: "It pairs well with [first principles thinking](/insights/first-principles-thinking): break the \"impossible\" down to what is actually fixed, and you often find a route the obvious answer missed." },
+
+      { type: "h2", text: "How does high agency show up in marketing and agencies?" },
+      { type: "ul", items: [
+        "**\"The client has no budget.\"** Low agency stops there. High agency asks what smaller first step the client could say yes to.",
+        "**A project is blocked.** Before escalating, look for another route: a different supplier, a simpler version, a workaround for this week.",
+        "**A new tool nobody knows.** Learn it this week, then teach the team, instead of waiting for formal training.",
+        "**A pitch looks out of reach.** Ask what would have to be true to win, then go after the one thing you can change.",
+      ] },
+
+      { type: "h2", text: "How do you practise high agency?" },
+      { type: "ol", items: [
+        "Write down one thing at work you've called impossible.",
+        "List three ways around it, however unlikely they seem.",
+        "Take the smallest one this week, and see what you learn.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "p", text: "High agency is not being loud, reckless or ignoring the people around you. Pushing past every \"no\" without listening is just stubbornness. The skill is treating a \"no\" as information: what exactly is blocked, and what isn't?" },
+      { type: "p", text: "The other mistake is thinking agency is a fixed trait. Bandura's work frames it as something people exercise, which means it can be practised. Small wins build the belief that your actions make a difference, and that belief makes the next attempt more likely." },
+
+      { type: "h2", text: "What have you accepted as impossible?" },
+      { type: "p", text: "Pick one thing this week. Start the second dialogue, and take one small step on it." },
+    ],
+    faq: [
+      { q: "What does high agency mean?", a: "High agency means treating \"impossible\" as the start of problem-solving rather than the end. A high-agency person looks for ways around a constraint instead of waiting for permission or for circumstances to change." },
+      { q: "Who came up with the term high agency?", a: "The phrase was popularised by Eric Weinstein, who described it on The Tim Ferriss Show in 2016. Writer George Mack later developed it into a widely shared framework. The underlying idea of human agency is central to Albert Bandura's social cognitive theory." },
+      { q: "Is high agency the same as being stubborn?", a: "No. Stubbornness ignores new information. High agency treats a \"no\" as information about what is blocked, then looks for another route." },
+      { q: "Can you learn high agency?", a: "Yes. Bandura's research frames agency as something people exercise. Taking small actions and seeing that they work builds the belief that makes bigger attempts possible." },
+    ],
+    sources: [
+      { label: "Albert Bandura, \"Social Cognitive Theory: An Agentic Perspective\", Annual Review of Psychology (2001)", href: "https://doi.org/10.1146/annurev.psych.52.1.1" },
+      { label: "Albert Bandura, \"Toward a Psychology of Human Agency\", Perspectives on Psychological Science (2006)", href: "https://doi.org/10.1111/j.1745-6916.2006.00011.x" },
+      { label: "The Portal Wiki, \"High Agency\" (Eric Weinstein on The Tim Ferriss Show, 2016)", href: "https://theportal.wiki/wiki/High_Agency" },
+      { label: "George Mack, High Agency", href: "https://www.highagency.com" },
+    ],
+    keywords: ["high agency", "agency", "human agency", "Albert Bandura", "Eric Weinstein", "George Mack", "mental models", "agency leadership", "ownership mindset"],
+  },
+  {
     slug: "occams-razor",
     title: "Occam's Razor: Start With the Simplest Explanation",
     seoTitle: "Occam's Razor: A Mental Model for Leaders",
