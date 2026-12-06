@@ -7,8 +7,8 @@ import { useRef, useState } from "react";
  * The overlay starts playback; once playing, the native controls take over (pause brings the overlay back).
  */
 export default function VideoCard({
-  src, title, subtitle, poster, landscape = false,
-}: { src: string; title: string; subtitle: string; poster?: string; landscape?: boolean }) {
+  src, title, subtitle, poster, landscape = false, eyebrow = "Latest talk",
+}: { src: string; title: string; subtitle: string; poster?: string; landscape?: boolean; eyebrow?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -31,7 +31,7 @@ export default function VideoCard({
             </svg>
           </span>
           <span className={`absolute bottom-0 left-0 right-0 text-left bg-gradient-to-t from-catalyst-navy/95 to-transparent ${landscape ? "p-4 sm:p-8" : "p-4"}`}>
-            {landscape && <span className="block text-blueprint-cyan text-xs font-semibold uppercase tracking-[0.2em] mb-1 sm:mb-2">Latest talk</span>}
+            {landscape && <span className="block text-blueprint-cyan text-xs font-semibold uppercase tracking-[0.2em] mb-1 sm:mb-2">{eyebrow}</span>}
             <span className={`block text-warm-white font-semibold leading-tight ${landscape ? "text-base sm:text-2xl font-black" : "text-sm"}`}>{title}</span>
             <span className={`text-warm-white/60 mt-0.5 ${landscape ? "hidden sm:block text-sm" : "block text-xs"}`}>{subtitle}</span>
           </span>

@@ -69,6 +69,8 @@ export type SiteEvent = {
   testimonials?: boolean;
   /** Event photos, shown as a gallery on the detail page. Keep files in /public/images/events/<slug>/. */
   gallery?: GalleryPhoto[];
+  /** Past events: a recap video played at the top of the detail page. */
+  video?: { src: string; poster?: string; title: string; subtitle: string };
   /** Past events: optional recap link (LinkedIn post, album, slides). */
   recapUrl?: string;
   /** Dummy entries, delete when real events replace them. */
@@ -339,31 +341,20 @@ export const events: SiteEvent[] = [
     slug: "the-franchise-insider-brand-edition",
     title: "The Franchise Insider: Brand Edition",
     tagline:
-      "Malaysia's first event built for franchise brands: 10 roundtables, 100 brand owners, no sales pitches.",
+      "Malaysia's first event built for franchise brands: 100 brand owners, 10 roundtables, no sales pitches. Chan Leong spoke on cracking the Meta Ads code for 2027.",
     description: [
-      "The Franchise Insider: Brand Edition is the event built for franchise brands. 100 brand owners. 10 roundtables. One handpicked expert at every table, and no sales pitches. A full day built around the challenges franchise brands are actually facing.",
-      "Most franchise events are expo floors and sales pitches. The Brand Edition is built around facilitated roundtables, where ten business owners sit with one expert partner and work through a challenge they all share.",
-      "**Teng Chan Leong is sharing on Franchise Branding & Marketing.**",
-      "**How the day works**",
-      "- Learn on stage in the morning, with 7 curated stage sessions through the day",
-      "- Pick two roundtable topics. Round 1 is 45 minutes with ten business owners and one expert at your table",
-      "- The bell rings and you swap. Round 2 is 45 minutes with ten new conversations",
-      "- Meet 10 handpicked vendors, one partner per category, never competing at the next table",
-      "**Roundtable topics (subject to change)**",
-      "- Selling your first 10 locations",
-      "- Brand fund vs local marketing: who pays, who controls?",
-      "- Bankable franchisees: making your brand easy to fund",
-      "- Getting paid: royalty leakage and cross-border cash",
-      "- The key metrics to work on in preparation for an IPO",
-      "- Supply chain: your margin or your franchisees'?",
-      "- Increasing customer lifetime value and average spend",
-      "- Consistency at scale",
-      "- Protecting your brand when legal issues arise",
-      "- The staffing crisis: foreign workers and frontliners",
-      "**Also on the tentative programme:** a session on how franchise development is changing and whether your brand is ready for 2027, a panel on AI for Franchising, and a fireside chat on the Road to IPO. Registration and networking coffee from 8:30am.",
-      "**Who it's for:** franchise brand owners and their senior team, business owners planning to expand through franchising, and business owners curious whether franchising suits them. Not for those only looking to buy a franchise, and partner places are by invitation only.",
-      "**Tickets:** early bird RM297 until 10 November 2026 (RM349 from 11 November). MFA members RM267 (RM314 from 20 November). Food and refreshments included. Limited to 100 seats, and each table is capped at ten.",
-      "Organised by MYFranchiseGuide with the Malaysian Franchise Association (MFA). Partners include HELP University, Skribble, RakanSales, Gamuda, LPP Law and USEA.",
+      "The Franchise Insider: Brand Edition brought 100 franchise brand owners to HELP University in Subang on 3 December 2026. It was a full day of stage sessions and facilitated roundtables, with one handpicked expert at every table and no sales pitches.",
+      "**On stage: Cracking the Meta Ads Code for 2027**",
+      "Chan Leong's morning session was on what now decides performance on Meta, and what franchise brands should do about it. The ideas the room took away:",
+      "- **More money no longer wins.** Better creative does. Creative is the one lever brands still control.",
+      "- **Let the market pick the winner.** Put many ads out, 200 or 2,000, and let the results show what works. No single person or team can review every ad.",
+      "- **Your brand guideline has a new reader.** Write brand guidelines for the AI agents that produce your ads, not only for people.",
+      "- **Consistent brand, different creative.** Consistency matters for branding; differentiation matters at the point of conversion. The skill is balancing the two.",
+      "- **Reviews beat your website.** Nobody picks a restaurant from its website. They decide from reviews on social.",
+      "- **From the Q&A:** the cheapest leads on Meta are the ones you earn without running ads.",
+      "**In the afternoon: Table 05**",
+      "Chan Leong facilitated Table 05, \"Brand fund vs local marketing: who pays, who controls?\", in both roundtable rounds.",
+      "Organised by MYFranchiseGuide with the Malaysian Franchise Association (MFA). Skribble was a Gold Partner, alongside HELP University, RakanSales, Gamuda, LPP Law and USEA.",
     ],
     start: "2026-12-03T09:00:00+08:00",
     end: "2026-12-03T17:30:00+08:00",
@@ -371,12 +362,26 @@ export const events: SiteEvent[] = [
     venueAddress: "Subang campus",
     venueUrl: "https://www.google.com/maps/search/?api=1&query=HELP+University+Subang+Jaya",
     audience: "Franchise brand owners & senior teams",
-    fee: "From RM267",
     rsvp: { required: false },
+    testimonials: false,
     externalUrl: "https://asiafranchiseguide.com/tfi-brand-edition",
-    externalLabel: "Get tickets",
+    externalLabel: "Organiser's event page",
     poster: "/images/events/franchise-insider-brand-edition-poster.jpg",
     posterRatio: 0.75,
+    video: {
+      src: "/videos/tfi-brand-edition-recap.mp4",
+      poster: "/images/speaking/tfi-brand-edition-recap.jpg",
+      title: "The day in 90 seconds",
+      subtitle: "Six ideas from Cracking the Meta Ads Code for 2027",
+    },
+    gallery: [
+      { src: "/images/events/franchise-insider-brand-edition/02-on-stage.jpg", alt: "Teng Chan Leong speaking on stage beside The Franchise Insider lectern", caption: "Cracking the Meta Ads Code for 2027" },
+      { src: "/images/events/franchise-insider-brand-edition/03-the-market-decides.jpg", alt: "Chan Leong gesturing towards a slide on stage", caption: "Let the market pick the winner" },
+      { src: "/images/events/franchise-insider-brand-edition/04-brand-guidelines.jpg", alt: "Chan Leong walking the stage mid-talk", caption: "Brand guidelines for AI to read" },
+      { src: "/images/events/franchise-insider-brand-edition/05-qa.jpg", alt: "Chan Leong taking questions in front of a slide with a LinkedIn QR code", caption: "Q&A" },
+      { src: "/images/events/franchise-insider-brand-edition/01-group.jpg", alt: "About thirty speakers and partners in front of The Franchise Insider backdrop", caption: "Speakers and partners" },
+      { src: "/images/events/franchise-insider-brand-edition/06-group-tall.jpg", alt: "Group photo of the day's speakers and partners in the hall", caption: "Thank you, MFA and MYFranchiseGuide", ratio: 3 / 4 },
+    ],
   },
 
   /* Past events */

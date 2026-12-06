@@ -8,6 +8,7 @@ import RsvpForm from "@/components/events/RsvpForm";
 import PromoCode from "@/components/events/PromoCode";
 import Testimonials from "@/components/events/Testimonials";
 import Gallery from "@/components/events/Gallery";
+import VideoCard from "@/components/speaking/VideoCard";
 import { getAttendees } from "@/lib/attendees";
 import { getTestimonials } from "@/lib/testimonials";
 import {
@@ -96,6 +97,11 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
       <section className="bg-catalyst-navy py-16">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 grid lg:grid-cols-[1fr_420px] gap-12">
           <div>
+            {past && e.video && (
+              <div className="mb-10">
+                <VideoCard {...e.video} landscape eyebrow="Recap" />
+              </div>
+            )}
             <div className="space-y-5 text-white/75 text-[17px] leading-relaxed">
               {renderDescription(e.description)}
             </div>

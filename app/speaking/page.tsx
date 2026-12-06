@@ -11,6 +11,7 @@ import { SITE_URL, jsonLdString } from "@/lib/site";
 import {
   BOOKING_EMAIL, SPEAKING_FEE, bookingHref, faqs, formats, keynotes,
   pastEngagements, photos, topics, videos, whyBook,
+  featuredVideo,
 } from "@/lib/speaking";
 
 export const metadata: Metadata = {
@@ -188,6 +189,9 @@ export default function SpeakingPage() {
       <section id="reel" className="scroll-mt-28 bg-catalyst-navy py-20 border-t border-white/10">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <SectionHeading eyebrow="Watch" title="Speaking Reel" />
+          <div className="mb-4">
+            <VideoCard {...featuredVideo} landscape />
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-start">
             {videos.map((v) => <VideoCard key={v.title} {...v} />)}
           </div>
