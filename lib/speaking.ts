@@ -49,6 +49,14 @@ export const photos = [
 
 const R2 = "https://pub-4a51606b717f484cb62b009072283a76.r2.dev/CL%20Shortlisted%20videos";
 
+/** The newest talk, shown wide above the clips. */
+export const featuredVideo = {
+  src: "/videos/tfi-brand-edition-recap.mp4",
+  poster: "/images/speaking/tfi-brand-edition-recap.jpg",
+  title: "The Franchise Insider: Brand Edition",
+  subtitle: "Cracking the Meta Ads Code for 2027 · HELP University Subang, 3 Dec 2026",
+};
+
 export const videos = [
   { src: `${R2}/Rehda%20Sharing%20Nov%202025.mp4`,    title: "Rehda Institute Sharing", subtitle: "Digital Marketing Transformation, Nov 2025" },
   { src: `${R2}/Resource%20Conference%20Panel.mp4`,   title: "Re:source APAC Panel",    subtitle: "Malaysia to ASEAN: Replicating What Works" },

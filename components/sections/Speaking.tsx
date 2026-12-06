@@ -3,7 +3,7 @@
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
 import VideoCard from "@/components/speaking/VideoCard";
-import { SPEAKING_FEE, pastEngagements, photos, topics, videos } from "@/lib/speaking";
+import { SPEAKING_FEE, featuredVideo, pastEngagements, photos, topics, videos } from "@/lib/speaking";
 import { Button } from "@astryxdesign/core/Button";
 
 /* ── Blueprint: network constellation for upper-right background ── */
@@ -97,6 +97,11 @@ export default function Speaking() {
         <FadeIn delay={0.1}>
           <h3 className="text-warm-white text-2xl font-black mb-2">Watch CL in Action</h3>
           <div className="h-px w-12 bg-catalyst-blue mb-6"/>
+        </FadeIn>
+        <FadeIn delay={0.1}>
+          <div className="mb-4">
+            <VideoCard {...featuredVideo} landscape/>
+          </div>
         </FadeIn>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-start">
           {videos.map((v, i) => (
