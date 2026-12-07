@@ -378,7 +378,6 @@ export const events: SiteEvent[] = [
       { src: "/images/events/franchise-insider-brand-edition/07-cracking-the-code.jpg", alt: "Teng Chan Leong on stage at HELP University in front of a screen reading Cracking the Meta Ads Code for 2027", caption: "Cracking the Meta Ads Code for 2027" },
       { src: "/images/events/franchise-insider-brand-edition/08-mid-talk.jpg", alt: "Chan Leong mid-gesture on stage beside The Franchise Insider lectern", caption: "Mid-talk at HELP University" },
       { src: "/images/events/franchise-insider-brand-edition/09-every-malaysian-on-social.jpg", alt: "Chan Leong in front of a slide reading Practically every Malaysian is on social", caption: "Practically every Malaysian is on social" },
-      { src: "/images/events/franchise-insider-brand-edition/02-on-stage.jpg", alt: "Teng Chan Leong speaking on stage beside The Franchise Insider lectern", caption: "Cracking the Meta Ads Code for 2027" },
       { src: "/images/events/franchise-insider-brand-edition/03-the-market-decides.jpg", alt: "Chan Leong gesturing towards a slide on stage", caption: "Let the market pick the winner" },
       { src: "/images/events/franchise-insider-brand-edition/04-brand-guidelines.jpg", alt: "Chan Leong walking the stage mid-talk", caption: "Brand guidelines for AI to read" },
       { src: "/images/events/franchise-insider-brand-edition/05-qa.jpg", alt: "Chan Leong taking questions in front of a slide with a LinkedIn QR code", caption: "Q&A" },
