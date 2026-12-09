@@ -14,6 +14,84 @@ const cards = (slug: string, alts: string[]) =>
 
 export const digestArticles: Article[] = [
   {
+    slug: "opportunity-cost",
+    title: "Opportunity Cost: Every Yes Is a No to Something Else",
+    seoTitle: "Opportunity Cost: A Mental Model for Leaders",
+    description:
+      "Opportunity cost is the value of the best option you give up. Where it comes from (Bastiat's broken window), and how agency leaders can price the unseen.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-09",
+    digestDate: "2026-12-09",
+    summary:
+      "Opportunity cost is the value of the best alternative you give up when you make a choice. Frédéric Bastiat's 1850 essay \"That Which Is Seen, and That Which Is Not Seen\" made the point with a broken shop window: everyone sees the glazier get paid, but no one sees the new shoes the shopkeeper would have bought instead. Good decisions weigh what is not seen.",
+    takeaways: [
+      "Opportunity cost is the value of the best option you give up when you choose.",
+      "It is easy to miss because the option you gave up never happens, so you never see it.",
+      "Frédéric Bastiat's 1850 broken-window parable is the classic illustration of seen and unseen effects.",
+      "\"Free\" work, extra pitches and small quick projects all carry costs in time, focus and energy.",
+      "Before saying yes, name the best thing you would give up, and only say yes if it still wins.",
+    ],
+    carousel: cards("opportunity-cost", [
+      "Card 1 of 6. Photo of Chan Leong. Mental models for leaders: opportunity cost. Every yes is a no to something else.",
+      "Card 2 of 6. The idea: every yes has a price. The trap: \"It's free, so why not take it on?\" The fix: ask what the same time and money could do elsewhere.",
+      "Card 3 of 6. The origin: 1850. In his essay \"That Which Is Seen, and That Which Is Not Seen\", Frédéric Bastiat urged readers to weigh the unseen effects of a choice. The cost of a choice includes the best option you gave up, even if you never see it.",
+      "Card 4 of 6. In agencies: the hidden price of yes. The small \"quick\" client ties up your best team for months. The extra pitch pulls focus from clients you already have. The free favour costs time you could bill or rest.",
+      "Card 5 of 6. Try it this week: price the unseen. One, pick one yes you are about to give. Two, write the best thing you would give up for it. Three, only say yes if it still wins.",
+      "Card 6 of 6. Remember: what you don't see still costs you. After Frédéric Bastiat (1850). What did your last yes quietly cost you? Chan Leong, CEO, Speaker, Builder.",
+    ]),
+    body: [
+      { type: "p", text: "A client offers a small, quick project. Easy money, right? Then your best team is tied up for three months." },
+      { type: "p", text: "The project paid. But something else didn't happen: the bigger pitch you couldn't staff, the client you couldn't give attention to, the week of thinking time that disappeared. That invisible price has a name: opportunity cost." },
+
+      { type: "h2", text: "What is opportunity cost?" },
+      { type: "p", text: "Opportunity cost is the value of the **best alternative you give up** when you make a choice. Time, money, attention and people are limited, so every yes is also a no to something else." },
+      { type: "p", text: "It's easy to miss because the alternative never happens. You see the result of the choice you made. You never see the result of the one you passed on." },
+
+      { type: "h2", text: "Where does the idea come from?" },
+      { type: "p", text: "The clearest early statement is **Frédéric Bastiat's** 1850 essay \"That Which Is Seen, and That Which Is Not Seen\" (\"Ce qu'on voit et ce qu'on ne voit pas\"). Its opening parable is the broken window." },
+      { type: "p", text: "A shopkeeper's son breaks a pane of glass. Onlookers console him: at least the glazier gets work. Bastiat agrees the glazier's six francs are real, and that is what is seen. What is not seen is how the shopkeeper would otherwise have spent those six francs, for example on new shoes. The town hasn't gained anything. The shopkeeper simply has a window instead of a window and a pair of shoes." },
+      { type: "p", text: "The phrase \"opportunity cost\" came later, but the lesson is Bastiat's: a good decision weighs the effects you can't see as well as the ones you can." },
+
+      { type: "h2", text: "Why do we ignore it?" },
+      { type: "p", text: "Visible costs feel real; invisible ones don't. A price tag gets debated. An hour of your best designer's time, a weekend, or a month of leadership attention rarely does. \"Free\" makes it worse, because a zero price hides everything else the choice consumes." },
+
+      { type: "h2", text: "How does opportunity cost show up in marketing and agencies?" },
+      { type: "ul", items: [
+        "**The small \"quick\" client.** It looks like easy revenue, then ties up your best team for months.",
+        "**The extra pitch.** Every speculative pitch pulls focus from clients you already have.",
+        "**The free favour.** It costs time you could bill, or time you needed to rest.",
+        "**The new service line.** Building it means not deepening what you're already known for.",
+      ] },
+      { type: "p", text: "It pairs well with the [sunk cost fallacy](/insights/sunk-cost-fallacy): sunk costs are the past you can't recover, opportunity costs are the future you give up. Good decisions ignore the first and weigh the second." },
+
+      { type: "h2", text: "How do you practise it?" },
+      { type: "ol", items: [
+        "Pick one yes you're about to give this week.",
+        "Write down the best thing you would give up for it.",
+        "Only say yes if it still wins against that alternative.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "p", text: "Comparing against nothing. \"Is this project worth doing?\" is the wrong question. \"Is it worth more than the best other use of the same people and time?\" is the right one." },
+      { type: "p", text: "Counting only money. In agencies the scarcest resources are senior attention and team energy, and they don't show up on the quote." },
+
+      { type: "h2", text: "What did your last yes quietly cost you?" },
+      { type: "p", text: "Look back at one recent yes. Name what it pushed out. Then make the next yes on purpose." },
+    ],
+    faq: [
+      { q: "What is opportunity cost in simple terms?", a: "It is the value of the best option you give up when you choose something else. Every yes uses time, money or attention that could have gone somewhere else." },
+      { q: "Who came up with opportunity cost?", a: "Frédéric Bastiat illustrated the idea in his 1850 essay \"That Which Is Seen, and That Which Is Not Seen\" with the parable of the broken window. The term itself came into use among economists later." },
+      { q: "What is the difference between opportunity cost and sunk cost?", a: "A sunk cost has already been spent and can't be recovered, so it shouldn't drive future decisions. An opportunity cost is the future value you give up by choosing one option, so it should." },
+      { q: "How can agencies use opportunity cost?", a: "Before taking on a small project, a free favour or an extra pitch, name the best alternative use of the same people and time, and only say yes if the new work still wins." },
+    ],
+    sources: [
+      { label: "Frédéric Bastiat, \"That Which Is Seen, and That Which Is Not Seen\" (1850), Library of Economics and Liberty", href: "https://www.econlib.org/library/Bastiat/basEss.html?chapter_num=4" },
+      { label: "Wikipedia, \"Parable of the broken window\"", href: "https://en.wikipedia.org/wiki/Parable_of_the_broken_window" },
+      { label: "Foundation for Economic Education, \"How to See the Unseen through the Broken Window Parable\"", href: "https://fee.org/articles/how-to-see-the-unseen-through-the-broken-window-parable/" },
+    ],
+    keywords: ["opportunity cost", "Frédéric Bastiat", "broken window", "that which is seen and that which is not seen", "mental models", "agency leadership", "decision making", "saying no"],
+  },
+  {
     slug: "high-agency",
     title: "High Agency: Treat \"Impossible\" as the Start of a Conversation",
     seoTitle: "High Agency: A Mental Model for Leaders",
