@@ -14,6 +14,85 @@ const cards = (slug: string, alts: string[]) =>
 
 export const digestArticles: Article[] = [
   {
+    slug: "confirmation-bias",
+    title: "Confirmation Bias: Look for What Proves You Wrong",
+    seoTitle: "Confirmation Bias: A Mental Model for Leaders",
+    description:
+      "Confirmation bias is looking for proof we're right, not proof we're wrong. Where it comes from (Wason's 2-4-6 task) and how agency leaders can test their beliefs.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-13",
+    digestDate: "2026-12-13",
+    summary:
+      "Confirmation bias is the habit of looking for evidence that we're right instead of evidence that we're wrong. In 1960, psychologist Peter Wason asked people to find the rule behind the numbers 2, 4, 6. Most only tested numbers that fit their own guess, and only 6 of 29 named the right rule (any three rising numbers) on their first try. The fix is to ask what would prove you wrong, then go and look for it.",
+    takeaways: [
+      "Confirmation bias is seeking or reading evidence in ways that favour what we already believe.",
+      "In Peter Wason's 1960 2-4-6 task, most people only tested examples that fit their guess.",
+      "Only 6 of 29 people named the right rule, any three rising numbers, without a wrong guess first.",
+      "In agencies it hides in the concept we love, friendly research questions and reports that only show what worked.",
+      "The fix: ask what evidence would prove you wrong, then go and look for it.",
+    ],
+    carousel: cards("confirmation-bias", [
+      "Card 1 of 6. Photo of Chan Leong. Mental models for leaders: confirmation bias. We look for proof that we're right, not proof that we're wrong.",
+      "Card 2 of 6. The idea: seek what proves you wrong. The trap: \"See? The data agrees with me.\" The fix: look for the evidence that would change your mind.",
+      "Card 3 of 6. The origin: 1960. Psychologist Peter Wason asked people to find the rule behind the numbers 2, 4, 6. Most tested only examples that fit their guess. Few tried numbers that could prove their idea wrong, so many confidently named the wrong rule.",
+      "Card 4 of 6. In agencies: proof you went looking for. The concept you love: ask the team why it might fail. Client research: write questions that could disprove you. Campaign reports: show what didn't work, too.",
+      "Card 5 of 6. Try it this week: argue the other side. One, pick one belief you hold about your work. Two, ask what evidence would prove it wrong. Three, go and look for that evidence.",
+      "Card 6 of 6. Remember: look for what proves you wrong. After Peter Wason (1960). What belief at work have you never tested? Chan Leong, CEO, Speaker, Builder.",
+    ]),
+    body: [
+      { type: "p", text: "You love a new idea. So you show it to people who'll agree. Every sign says yes. Then the market says no." },
+      { type: "p", text: "Nobody lied to you. You just went looking for the answer you wanted, and you found it. That habit has a name: confirmation bias." },
+
+      { type: "h2", text: "What is confirmation bias?" },
+      { type: "p", text: "Confirmation bias is the tendency to **look for proof that we're right, not proof that we're wrong**. Psychologist Raymond Nickerson defined it as \"the seeking or interpreting of evidence in ways that are partial to existing beliefs, expectations, or a hypothesis in hand.\"" },
+      { type: "p", text: "It shows up in what we look for, in which evidence we notice, and in how we read evidence that could go either way. Once we believe something, agreement feels like data and disagreement feels like noise." },
+
+      { type: "h2", text: "Where does the idea come from?" },
+      { type: "p", text: "The classic experiment is **Peter Wason's 2-4-6 task**, published in 1960 in the Quarterly Journal of Experimental Psychology. Wason told people that the numbers 2, 4, 6 followed a rule he had in mind. Their job was to find the rule by suggesting new sets of three numbers. After each set, he told them whether it fitted." },
+      { type: "p", text: "Most people quickly formed a guess, such as \"add two each time\", and then tested sets that fitted it, like 8, 10, 12. Every answer came back yes, so they grew more confident. Very few tried a set that could prove their guess wrong." },
+      { type: "p", text: "The real rule was simply **any three rising numbers**. In Wason's study, only 6 of 29 people named the correct rule without first announcing a wrong one. The rest had plenty of evidence. It was just the wrong kind." },
+
+      { type: "h2", text: "Why do smart people fall for it?" },
+      { type: "p", text: "Testing to confirm feels productive. Each yes feels like progress, and looking for a no feels like working against yourself. Being proved right is also more pleasant than being proved wrong, especially when you've put your name, time or budget behind an idea." },
+      { type: "p", text: "Experience doesn't remove the bias. It can make it stronger, because the more you've invested in a belief, the more you want it to survive." },
+
+      { type: "h2", text: "How does confirmation bias show up in marketing and agencies?" },
+      { type: "ul", items: [
+        "**The concept you fall in love with.** The team presents the reasons it will work and never asks why it might fail.",
+        "**Friendly research.** Questions written so the client's favourite idea wins, or groups made up of people who already like the brand.",
+        "**Rosy reports.** Campaign reports that show only what worked, so nobody learns from what didn't.",
+        "**The pitch post-mortem.** \"We lost on price\" is easier to believe than \"our idea wasn't strong enough\".",
+      ] },
+      { type: "p", text: "It works against good decisions in the same way as [opportunity cost](/insights/opportunity-cost) does: what you don't look at still affects the result." },
+
+      { type: "h2", text: "How do you practise it?" },
+      { type: "ol", items: [
+        "Pick one belief you hold about your work, a client or your market.",
+        "Ask what evidence would prove it wrong. Be specific.",
+        "Go and look for that evidence this week, and invite someone to argue the other side.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "p", text: "Asking for opinions instead of tests. \"Do you like it?\" invites agreement. \"What would make this fail?\" invites evidence." },
+      { type: "p", text: "Treating disagreement as disloyalty. If the people who challenge an idea get punished, everyone learns to bring only good news." },
+
+      { type: "h2", text: "What belief at work have you never tested?" },
+      { type: "p", text: "Pick the one you're most sure of. Then go and look for what proves you wrong." },
+    ],
+    faq: [
+      { q: "What is confirmation bias in simple terms?", a: "It is the habit of looking for evidence that supports what we already believe, and overlooking evidence that could prove us wrong." },
+      { q: "What was Wason's 2-4-6 task?", a: "In 1960, Peter Wason told people that 2, 4, 6 followed a rule and asked them to find it by testing new sets of three numbers. Most only tested sets that fitted their guess. The rule was simply any three rising numbers, and only 6 of 29 people named it correctly without a wrong guess first." },
+      { q: "How can you reduce confirmation bias?", a: "Ask what evidence would prove your belief wrong, then go and look for it. Invite someone to argue the other side, and write research questions that could disprove your idea." },
+      { q: "How does confirmation bias affect agencies?", a: "It shows up when teams defend a concept they love, write research that favours the client's preferred idea, or report only what worked. Each one hides the evidence that would improve the work." },
+    ],
+    sources: [
+      { label: "P. C. Wason (1960), \"On the failure to eliminate hypotheses in a conceptual task\", Quarterly Journal of Experimental Psychology 12(3), 129-140", href: "https://doi.org/10.1080/17470216008416717" },
+      { label: "Raymond S. Nickerson (1998), \"Confirmation Bias: A Ubiquitous Phenomenon in Many Guises\", Review of General Psychology 2(2), 175-220", href: "https://pages.ucsd.edu/~cmckenzie/nickersonConfirmationBias.pdf" },
+      { label: "Wikipedia, \"Confirmation bias\"", href: "https://en.wikipedia.org/wiki/Confirmation_bias" },
+    ],
+    keywords: ["confirmation bias", "Peter Wason", "2-4-6 task", "Wason rule discovery", "mental models", "agency leadership", "decision making", "cognitive bias"],
+  },
+  {
     slug: "opportunity-cost",
     title: "Opportunity Cost: Every Yes Is a No to Something Else",
     seoTitle: "Opportunity Cost: A Mental Model for Leaders",
