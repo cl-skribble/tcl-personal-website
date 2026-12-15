@@ -108,6 +108,111 @@ export type Article = {
 };
 
 const coreArticles: Article[] = [
+  /* ───────────────────────── Year in review ───────────────────────── */
+  {
+    slug: "cl-wrapped-2026",
+    title: "My 2026, Wrapped: A Founder’s Year in Numbers",
+    seoTitle: "My 2026 Wrapped: A Founder’s Year in Numbers",
+    description:
+      "2,034 hours in meetings, 6 countries, 565 invoices and 4,440 Slack messages. What turning a year of calendar, Slack and travel data into numbers taught me.",
+    topics: ["leadership", "digital"],
+    published: "2026-12-15",
+    summary:
+      "I turned my 2026 into numbers: 2,034 hours in meetings, six countries, 33 days away, 565 invoices and 4,440 Slack messages. The big numbers weren’t the lesson. The small ones were: half my meeting time was on a screen, Wednesday became my busiest day, and I answered Slack after midnight 103 times. A year in numbers shows you where your time actually went.",
+    takeaways: [
+      "Your calendar is a more honest record of your priorities than your plans are.",
+      "My meeting time split almost evenly: 48% online, 40% in the room.",
+      "The surprises sit in the small numbers: busiest weekday, late-night replies, most-used word.",
+      "AI did the counting in an afternoon, from tools I already use. I decided what mattered.",
+      "For 2027: keep the travel, the people and the pipeline. Cut the midnight replies.",
+    ],
+    video: {
+      src: "/videos/insights/cl-wrapped-2026.mp4",
+      poster: "/images/insights/cl-wrapped-2026-cover.jpg",
+      title: "CL Wrapped 2026: Teng Chan Leong’s year as a business owner, in numbers",
+      duration: "PT52S",
+      label: "Watch · 52 seconds",
+    },
+    carousel: [
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-01.jpg", alt: "Card 1 of 17. CL monogram. CL Wrapped 2026: Teng Chan Leong's year as a business owner." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-02.jpg", alt: "Card 2 of 17. This year I spent 2,034 hours in meetings. That's 85 full days, about 41 hours every week." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-03.jpg", alt: "Card 3 of 17. 48% online, 40% in person. The laptop won." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-04.jpg", alt: "Card 4 of 17. Busiest month: April, 243 hours of meetings in 30 days. Favourite day: Wednesday." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-05.jpg", alt: "Card 5 of 17. Passport: 6 countries, 8 trips, 33 days away." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-06.jpg", alt: "Card 6 of 17. The tour: Bangkok and Dili in March, Manila in June and July, Singapore in August and October, Seoul in November, Ho Chi Minh City in December." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-07.jpg", alt: "Card 7 of 17. 16 flights and 31,000 km flown, 78% of the way around the Earth." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-08.jpg", alt: "Card 8 of 17. My top 5 on repeat: the five colleagues I met most this year." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-09.jpg", alt: "Card 9 of 17. The paperwork: 565 invoices raised, more than two for every working day." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-10.jpg", alt: "Card 10 of 17. Top business unit: Creative & Design, then Performance Marketing, Social Media and Video." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-11.jpg", alt: "Card 11 of 17. My top genre: property, ahead of airports and transport, banking and finance, and automotive." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-12.jpg", alt: "Card 12 of 17. 4,440 Slack messages. Most used word: ok, 483 times." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-13.jpg", alt: "Card 13 of 17. 683 emails sent, 5,000+ came back." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-14.jpg", alt: "Card 14 of 17. I also built things: 1,710 commits to my knowledge hub, 31 decks, 8 stages and roundtables." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-15.jpg", alt: "Card 15 of 17. Into 2027: the pipeline is full." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-16.jpg", alt: "Card 16 of 17. My 2026 type: the Road-Warrior Rainmaker." },
+      { src: "/images/insights/cl-wrapped-2026/cl-wrapped-2026-17.jpg", alt: "Card 17 of 17. Photo of Chan Leong. See you in 2027. tengchanleong.com" },
+    ],
+    body: [
+      { type: "p", text: "Spotify knows what I listened to this year." },
+      { type: "p", text: "I wanted to know what I **worked** to." },
+      { type: "p", text: "So I pulled my 2026 calendar, Slack, inbox and travel records into one place, from 1 January to 15 December, and let the data tell me who I’ve been." },
+      { type: "h2", text: "What does a founder’s year look like in numbers?" },
+      {
+        type: "ul",
+        items: [
+          "**2,034 hours** booked in meetings, across 1,568 meetings. About 41 hours a week.",
+          "**6 countries, 8 trips, 33 days away**, on 16 flights.",
+          "**565 invoices** raised, more than two for every working day.",
+          "**4,440 Slack messages**, 75,781 words.",
+          "**683 emails** sent, and more than 5,000 received.",
+        ],
+      },
+      { type: "h2", text: "Where did the time actually go?" },
+      { type: "p", text: "Screen and room ran almost a dead heat: 968 hours online (48%) and 810 hours in person (40%). The rest had no place on the invite. The laptop won by 158 hours." },
+      { type: "p", text: "April was the heaviest month, at 243 hours. Wednesday was my busiest day of the week, with 342 meetings, just ahead of Monday. On three separate days I sat through 12 meetings." },
+      { type: "h2", text: "Where did 2026 take me?" },
+      { type: "p", text: "Bangkok and Dili in March. Manila twice, for the SAMA Philippines launch in June and the SAMA Regional Summit in July. Singapore twice, for SMEICC in August and the Hypergrowth Summit in October. Seoul in November, and Ho Chi Minh City in December." },
+      { type: "p", text: "That’s roughly 50 hours in the air and 31,000 km: about three-quarters of the way around the Earth." },
+      { type: "h2", text: "Which numbers surprised me most?" },
+      { type: "p", text: "Not the big ones." },
+      {
+        type: "ul",
+        items: [
+          "Almost half my meeting time happened on a screen.",
+          "Wednesday quietly became my busiest day.",
+          "I answered Slack after midnight 103 times.",
+          "My most-used word on Slack was **ok**, 483 times. **Yea** came second, 337 times.",
+        ],
+      },
+      { type: "quote", text: "A year in numbers is a mirror. It shows you where your time actually went." },
+      { type: "h2", text: "Which parts of the business carried the year?" },
+      { type: "p", text: "Creative & Design brought in the most, followed by Performance Marketing, Social Media and Video Production. By industry, property is our biggest genre by far, ahead of airports and transport, banking and finance, and automotive." },
+      { type: "h2", text: "How did I build my Wrapped?" },
+      { type: "p", text: "No new software. My calendar, Slack, email, invoices and travel bookings already feed a knowledge base I keep for my work. With AI doing the counting, the numbers took an afternoon. The video, cards and deck took another." },
+      { type: "p", text: "AI is an amplifier, not a fix. It counted 1,568 meetings in seconds. Deciding which three numbers actually mattered was still my job." },
+      {
+        type: "callout",
+        title: "Try it yourself",
+        text: "Export a year of your calendar and count three things: total hours in meetings, the online versus in-person split, and your busiest day of the week. You’ll learn more from those three numbers than from any time-management book.",
+      },
+      { type: "h2", text: "What changes in 2027?" },
+      { type: "p", text: "None of it happened alone. To the Skribble, BLWN and SAMA teams, and every client who trusted us this year: thank you." },
+      { type: "p", text: "For 2027, I’m keeping the travel, the people and the pipeline. I’m cutting a few of those midnight replies." },
+      { type: "p", text: "If you turned your own year into numbers, which one would surprise you most?" },
+    ],
+    faq: [
+      { q: "What is CL Wrapped 2026?", a: "A Spotify Wrapped-style review of Teng Chan Leong’s 2026 as a business owner, built from his calendar, Slack, email, invoices and travel records from 1 January to 15 December 2026." },
+      { q: "How many hours did Teng Chan Leong spend in meetings in 2026?", a: "2,034 hours booked across 1,568 meetings, about 41 hours a week. 48% of that time was online and 40% in person." },
+      { q: "Where did Teng Chan Leong travel in 2026?", a: "Six countries on eight trips: Thailand, Timor-Leste, the Philippines, Singapore, South Korea and Vietnam, 33 days away in total." },
+      { q: "How can I make my own year in numbers?", a: "Start with a calendar export: total meeting hours, the online versus in-person split and your busiest weekday. Add messaging and travel data if you have it, and let an AI assistant do the counting." },
+    ],
+    sources: [
+      { label: "Teng Chan Leong’s calendar, Slack, email, invoice and travel records, 1 January to 15 December 2026 (summarised; no client data published)" },
+      { label: "CL Wrapped 2026 video and carousel (above)" },
+    ],
+    keywords: ["year in review 2026", "Wrapped 2026", "founder year in numbers", "CEO time in meetings", "calendar analysis", "AI for business owners", "Teng Chan Leong"],
+  },
+
   /* ───────────────────────── Leadership ───────────────────────── */
   {
     slug: "leadership-is-a-verb",
