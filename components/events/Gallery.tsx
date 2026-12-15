@@ -4,7 +4,10 @@ import Image from "next/image";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { Icon } from "@astryxdesign/core/Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { GalleryPhoto } from "@/lib/events";
+import type { GalleryPhoto, PhotoPerson } from "@/lib/events";
+
+const role = (x: PhotoPerson) => [x.title, x.company].filter(Boolean).join(", ");
+const names = (p: GalleryPhoto) => p.people?.map((x) => x.name).join(" · ");
 
 /**
  * Event photos: lead photo wide, the rest in a grid that keeps each photo's shape.
@@ -38,11 +41,13 @@ export default function Gallery({ photos, title }: { photos: GalleryPhoto[]; tit
   return (
     <>
       <Tile p={lead} i={0} total={photos.length} onOpen={show} wide />
+      <Names p={lead} />
       {rest.length > 0 && (
         <div className="mt-3 sm:mt-4 columns-2 sm:columns-3 gap-3 sm:gap-4">
           {rest.map((p, j) => (
             <div key={p.src} className="mb-3 sm:mb-4 break-inside-avoid">
               <Tile p={p} i={j + 1} total={photos.length} onOpen={show} />
+              <Names p={p} />
             </div>
           ))}
         </div>
@@ -74,6 +79,16 @@ export default function Gallery({ photos, title }: { photos: GalleryPhoto[]; tit
               {current.caption ?? current.alt}
               <span className="ml-3 text-white/55 tabular-nums">{(open ?? 0) + 1} / {photos.length}</span>
             </p>
+            {current.people && current.people.length > 0 && (
+              <ul className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-center text-[13px] text-white/60" aria-label="People in this photo, left to right">
+                {current.people.map((x) => (
+                  <li key={x.name}>
+                    <span className="text-white/90">{x.name}</span>
+                    {role(x) && <span>, {role(x)}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <span className="absolute right-4 top-4">
               <IconButton label="Close" icon={<Icon icon="close" />} onClick={close} />
@@ -95,6 +110,12 @@ export default function Gallery({ photos, title }: { photos: GalleryPhoto[]; tit
   );
 }
 
+/** Names of the people in a photo, left to right, under its tile. */
+function Names({ p }: { p: GalleryPhoto }) {
+  if (!p.people?.length) return null;
+  return <p className="mt-1.5 px-1 text-[12px] leading-snug text-white/55">{names(p)}</p>;
+}
+
 function Tile({ p, i, total, onOpen, wide = false }: {
   p: GalleryPhoto; i: number; total: number; onOpen: (i: number) => void; wide?: boolean;
 }) {
@@ -104,7 +125,7 @@ function Tile({ p, i, total, onOpen, wide = false }: {
       onClick={() => onOpen(i)}
       style={{ aspectRatio: wide ? 16 / 9 : p.ratio ?? 4 / 3 }}
       className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-blueprint-cyan"
-      aria-label={`Open photo ${i + 1} of ${total}: ${p.caption ?? p.alt}`}
+      aria-label={`Open photo ${i + 1} of ${total}: ${p.caption ?? p.alt}${p.people?.length ? `. With ${names(p)}` : ""}`}
     >
       <Image
         src={p.src}

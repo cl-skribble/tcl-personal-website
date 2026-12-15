@@ -27,6 +27,24 @@ export type GalleryPhoto = {
   ratio?: number;
   /** Which part stays in view when the photo is cropped (CSS object-position), e.g. "50% 80%" to keep the bottom. */
   focus?: string;
+  /** People in the photo, left to right. Shown as a label under the photo and in the full-size view. */
+  people?: PhotoPerson[];
+};
+
+export type PhotoPerson = {
+  name: string;
+  title?: string;
+  company?: string;
+};
+
+export type EventClip = {
+  /** Path in /public. */
+  src: string;
+  /** Still shown before the clip loads. */
+  poster?: string;
+  /** Describes the clip for screen readers. */
+  alt: string;
+  caption?: string;
 };
 
 export type SiteEvent = {
@@ -69,8 +87,10 @@ export type SiteEvent = {
   testimonials?: boolean;
   /** Event photos, shown as a gallery on the detail page. Keep files in /public/images/events/<slug>/. */
   gallery?: GalleryPhoto[];
-  /** Past events: a recap video played at the top of the detail page. */
-  video?: { src: string; poster?: string; title: string; subtitle: string };
+  /** Past events: a recap video played at the top of the detail page. Set portrait for a 9:16 recap. */
+  video?: { src: string; poster?: string; title: string; subtitle: string; portrait?: boolean };
+  /** Short muted portrait clips (a few seconds each), shown as "Moments" above the photos. Files in /public/videos/events/. */
+  clips?: EventClip[];
   /** Past events: optional recap link (LinkedIn post, album, slides). */
   recapUrl?: string;
   /** Dummy entries, delete when real events replace them. */
@@ -86,16 +106,12 @@ export const events: SiteEvent[] = [
     description: [
       "LEDGER stands for Leaders, Executives & Decision-makers Gathering for an Evening Roundtable. It brings together people in banking, investment, capital markets and the services around them.",
       "Smaller than PROPEL by design: 18 seats, one table, people Chan Leong knows and trusts. Not open networking.",
-      "**How the evening works**",
+      "**How the evening worked**",
       "- 5:00 PM start, before the city traffic builds",
-      "- A short sharing discussion around the table",
+      "- A sharing round: everyone stood up and told a short story from their work",
       "- Time to talk properly in a small group",
-      "- Dinner together, wrapping up by 8:00 PM",
-      "**Good to know**",
-      "- Limited to 18 guests, by invitation. Everyone RSVPs for themselves",
-      "- Hosted: there is no charge",
-      "- Only companies are shown on the guest list, never names",
-      "RSVP below to hold your seat. We will confirm on WhatsApp.",
+      "- Dinner together at one long table",
+      "Thank you to everyone who joined us on 15 December at Amazonas. The recap, a few moments and photos from the evening are below.",
     ],
     start: "2026-12-15T17:00:00+08:00",
     end: "2026-12-15T20:00:00+08:00",
@@ -113,6 +129,31 @@ export const events: SiteEvent[] = [
       listAttendees: true,
       companiesOnly: true,
     },
+    video: {
+      src: "/videos/events/ledger-finance-roundtable-recap.mp4",
+      poster: "/images/events/ledger-finance-roundtable-dec-2026/recap-poster.jpg",
+      title: "The evening in 60 seconds",
+      subtitle: "Stories from bankers and finance leaders at Amazonas, TRX",
+      portrait: true,
+    },
+    clips: [
+      { src: "/videos/events/ledger-clip-welcome.mp4", poster: "/images/events/ledger-finance-roundtable-dec-2026/ledger-clip-welcome-poster.jpg", alt: "Chan Leong standing at the long table, welcoming the guests", caption: "The welcome" },
+      { src: "/videos/events/ledger-clip-sharing.mp4", poster: "/images/events/ledger-finance-roundtable-dec-2026/ledger-clip-sharing-poster.jpg", alt: "A guest in a pink blouse standing to share a story with the table", caption: "The sharing round" },
+      { src: "/videos/events/ledger-clip-stories.mp4", poster: "/images/events/ledger-finance-roundtable-dec-2026/ledger-clip-stories-poster.jpg", alt: "A guest in a dark suit telling a story while others listen", caption: "Stories from the floor" },
+      { src: "/videos/events/ledger-clip-dinner.mp4", poster: "/images/events/ledger-finance-roundtable-dec-2026/ledger-clip-dinner-poster.jpg", alt: "Grilled steak with green and orange sauces on a wooden board", caption: "Then dinner" },
+    ],
+    gallery: [
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/05-four-guests.jpg", alt: "Chan Leong with three guests in front of the painted wall at Amazonas", caption: "LEDGER at Amazonas, 15 December", people: [{ name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }, { name: "Alen Wong", company: "Hamershlag Private" }, { name: "Ken Yap", company: "RHB Bank" }, { name: "Yeoh Siew Peng", title: "Head of FDI Desk", company: "AmBank" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/01-arrivals.jpg", alt: "Chan Leong and a guest smiling at the camera as guests arrive", caption: "Arrivals from 5 PM", people: [{ name: "Fong Wei Ziet", company: "Ziet Media" }, { name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/02-sharing-round.jpg", alt: "A guest in a batik shirt standing at the table, mid-story", caption: "The sharing round", ratio: 3 / 4, people: [{ name: "Yeoh Chen Chow", title: "Chairman", company: "KL Foodie" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/03-three-in-suits.jpg", alt: "Chan Leong standing between two guests in the restaurant", caption: "Around the room", ratio: 3 / 4, people: [{ name: "Ben Quah", title: "CEO", company: "Labuan IBFC" }, { name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }, { name: "Christopher Tock", company: "Maybank" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/04-by-the-art-wall.jpg", alt: "Chan Leong with two guests by the art wall", caption: "By the art wall", people: [{ name: "Jia Shing Wee", company: "Khazanah Nasional" }, { name: "Fong Wei Ziet", company: "Ziet Media" }, { name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/06-table-selfie.jpg", alt: "Chan Leong takes a selfie with guests seated at the dinner table", caption: "Dinner together", people: [{ name: "Yeoh Chen Chow", title: "Chairman", company: "KL Foodie" }, { name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/07-good-friends.jpg", alt: "Chan Leong and a guest with an arm around each other, smiling", caption: "Old friends, same table", ratio: 3 / 4, people: [{ name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }, { name: "Ang Jian Wei", company: "Bank Negara Malaysia" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/00-at-the-bar.jpg", alt: "Chan Leong with two guests at the bar", caption: "One more chat at the bar", people: [{ name: "Christopher Tock", company: "Maybank" }, { name: "Eve" }, { name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/08-after-dinner.jpg", alt: "Chan Leong with two guests in The Exchange TRX after dinner", caption: "After dinner at The Exchange TRX", ratio: 3 / 4, people: [{ name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }, { name: "Yeoh Chen Chow", title: "Chairman", company: "KL Foodie" }, { name: "Hannah" }] },
+      { src: "/images/events/ledger-finance-roundtable-dec-2026/09-one-last-selfie.jpg", alt: "Chan Leong takes a group selfie with four others in the mall after dinner", caption: "One last selfie", people: [{ name: "Eve" }, { name: "Eric" }, { name: "Yeoh Chen Chow", title: "Chairman", company: "KL Foodie" }, { name: "Hannah" }, { name: "Teng Chan Leong", title: "Founder & CEO", company: "Skribble & BLWN" }] },
+    ],
   },
 
   {

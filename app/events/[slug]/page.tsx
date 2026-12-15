@@ -8,6 +8,7 @@ import RsvpForm from "@/components/events/RsvpForm";
 import PromoCode from "@/components/events/PromoCode";
 import Testimonials from "@/components/events/Testimonials";
 import Gallery from "@/components/events/Gallery";
+import Clips from "@/components/events/Clips";
 import VideoCard from "@/components/speaking/VideoCard";
 import { getAttendees } from "@/lib/attendees";
 import { getTestimonials } from "@/lib/testimonials";
@@ -98,8 +99,8 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
         <div className="max-w-5xl mx-auto px-6 lg:px-8 grid lg:grid-cols-[1fr_420px] gap-12">
           <div>
             {past && e.video && (
-              <div className="mb-10">
-                <VideoCard {...e.video} landscape eyebrow="Recap" />
+              <div className={e.video.portrait ? "mb-10 max-w-sm" : "mb-10"}>
+                <VideoCard {...e.video} landscape={!e.video.portrait} eyebrow="Recap" />
               </div>
             )}
             <div className="space-y-5 text-white/75 text-[17px] leading-relaxed">
@@ -201,6 +202,19 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
           </aside>
         </div>
       </section>
+      {e.clips && e.clips.length > 0 && (
+        <section className="bg-catalyst-navy pb-16" aria-labelledby="clips-heading">
+          <div className="max-w-5xl mx-auto px-6 lg:px-8">
+            <div className="border-t border-white/10 pt-14">
+              <div className="flex items-baseline justify-between gap-4 mb-8">
+                <h2 id="clips-heading" className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-white">Moments</h2>
+                <p className="text-sm text-white/50">{e.clips.length} {e.clips.length === 1 ? "clip" : "clips"}</p>
+              </div>
+              <Clips clips={e.clips} />
+            </div>
+          </div>
+        </section>
+      )}
       {e.gallery && e.gallery.length > 0 && (
         <section className="bg-catalyst-navy pb-16" aria-labelledby="gallery-heading">
           <div className="max-w-5xl mx-auto px-6 lg:px-8">
