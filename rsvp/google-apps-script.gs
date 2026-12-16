@@ -17,9 +17,15 @@
  *
  * Testimonials (kind: "testimonial") go to one shared "_Testimonials" tab, Status "Pending". Change Status to
  * "Approved" to show a line on the event page. doGet(?action=testimonials&slug=...) returns only Approved rows.
+ *
+ * Invite list (kind: "invite", from the "Get invited" form on /events) goes to one private "_Invite list" tab.
+ * A second sign-up with the same email returns "duplicate". Nothing from this tab is ever served by doGet.
  */
 const T_TAB = "_Testimonials";
 const T_HEADERS = ["Timestamp", "Event", "Event title", "Name", "Title", "Company", "Feedback", "Status"];
+
+const I_TAB = "_Invite list";
+const I_HEADERS = ["Timestamp", "Name", "Title", "Company", "Industry", "Years in industry", "Email", "WhatsApp", "Status"];
 
 const HEADERS = ["Timestamp", "Name", "WhatsApp", "Email", "Company", "Seats", "Notes", "Status", "Title", "Show on website"];
 
@@ -31,6 +37,7 @@ function doPost(e) {
     const secret = PropertiesService.getScriptProperties().getProperty("SECRET");
     if (!secret || d.secret !== secret) return out_({ ok: false, error: "unauthorized" });
     if (d.kind === "testimonial") return saveTestimonial_(d);
+    if (d.kind === "invite") return saveInvite_(d);
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     let sh = ss.getSheetByName(d.eventSlug.slice(0, 90));
@@ -103,6 +110,24 @@ function saveTestimonial_(d) {
   if (rows.some(r => r[1] === d.event && key(r[3]) === key(d.name))) return out_({ ok: true, status: "duplicate" });
   const txt = v => (/^[=+\-@]/.test(String(v)) ? "'" : "") + String(v || ""); // never let input run as a formula
   sh.appendRow([new Date(), d.event, d.eventName, txt(d.name), txt(d.title), txt(d.company), txt(d.quote), "Pending"]);
+  return out_({ ok: true, status: "received" });
+}
+
+function saveInvite_(d) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(I_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(I_TAB);
+    sh.appendRow(I_HEADERS);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, I_HEADERS.length).setFontWeight("bold");
+  }
+  const email = String(d.email || "").trim().toLowerCase();
+  const emails = sh.getLastRow() > 1 ? sh.getRange(2, 7, sh.getLastRow() - 1, 1).getValues() : [];
+  if (emails.some(r => String(r[0]).trim().toLowerCase() === email)) return out_({ ok: true, status: "duplicate" });
+  const txt = v => (/^[=+\-@]/.test(String(v)) ? "'" : "") + String(v || ""); // never let input run as a formula
+  sh.appendRow([new Date(), txt(d.name), txt(d.title), txt(d.company), txt(d.industry), Number(d.years) || 0,
+    txt(email), "'" + String(d.phone || ""), "New"]);
   return out_({ ok: true, status: "received" });
 }
 

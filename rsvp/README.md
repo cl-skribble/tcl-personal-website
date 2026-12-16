@@ -31,6 +31,12 @@ Needs the updated `google-apps-script.gs` pasted in and redeployed as a new vers
 
 Preview locally with sample quotes: `TESTIMONIALS_DEMO=1 npm run dev` (ignored in production).
 
+## Invite list (future events)
+
+The "Get invited to future events" section on `/events` posts to `app/api/invite-list/route.ts`. Sign-ups land in the private **`_Invite list`** tab of the same sheet: Timestamp, Name, Title, Company, Industry, Years in industry, Email, WhatsApp, Status (`New`). One row per email; a repeat sign-up returns "already on the list". Nothing from this tab is shown on the site.
+
+Needs the updated `google-apps-script.gs` pasted in and redeployed as a new version. Until then the form answers "Could not save your details" and writes nothing.
+
 ## Adding an event
 
 Add an entry to `lib/events.ts`. Set `rsvp: { required: true, capacity?: number, deadline?: ISO }`. Events move from Upcoming to Past automatically after their end time.

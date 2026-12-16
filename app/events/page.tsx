@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/events/PageShell";
 import EventCard from "@/components/events/EventCard";
+import InviteListForm from "@/components/events/InviteListForm";
 import SectionHeading from "@/components/SectionHeading";
 import { getAttendees } from "@/lib/attendees";
 import { splitEvents, type SiteEvent } from "@/lib/events";
@@ -38,6 +39,14 @@ export default async function EventsPage() {
           ) : (
             <p className="text-white/55">Nothing scheduled right now. Check back soon.</p>
           )}
+        </div>
+      </section>
+
+      <section id="get-invited" className="bg-catalyst-navy py-20 border-t border-white/10 scroll-mt-20">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+          <SectionHeading eyebrow="Invite list" title={<>Get invited to future events</>}
+            intro="Most sessions fill through invitations before they're announced. Tell us a little about you and we'll reach out when there's a room that fits your role and industry." />
+          <InviteListForm />
         </div>
       </section>
 
