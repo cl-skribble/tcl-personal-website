@@ -14,6 +14,175 @@ const cards = (slug: string, alts: string[]) =>
 
 export const digestArticles: Article[] = [
   {
+    slug: "eisenhower-matrix",
+    title: "The Eisenhower Matrix: Urgent Is Loud, Important Is Quiet",
+    seoTitle: "Eisenhower Matrix: Urgent vs Important for Leaders",
+    description:
+      "The Eisenhower matrix sorts work by urgent and important. Where it comes from (Eisenhower, 1954; Covey, 1989), why urgent work wins, and how leaders use it.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-22",
+    digestDate: "2026-12-21",
+    summary:
+      "The Eisenhower matrix sorts every task with two questions: is it urgent, and is it important? Urgent and important work gets done now, important but not urgent work gets scheduled, urgent but unimportant work gets delegated or limited, and the rest gets dropped. The idea comes from a line Eisenhower quoted in 1954; Stephen Covey turned it into four boxes in 1989. Research on the \"mere urgency effect\" shows why it matters: people keep choosing urgent tasks even when important ones pay more.",
+    takeaways: [
+      "Ask two separate questions of every task: is it urgent, and is it important?",
+      "Do urgent and important work now, schedule important work, delegate or limit urgent noise, and drop the rest.",
+      "Eisenhower quoted the idea in 1954; Stephen Covey drew the four-box matrix in 1989.",
+      "A 2018 study found people pick urgent tasks even when important tasks pay more, especially when they feel busy.",
+      "Block time for important, not urgent work before urgent work fills the week.",
+    ],
+    carousel: cards("eisenhower-matrix", [
+      "Card 1 of 6. Photo of Chan Leong on stage. Mental models for leaders: the Eisenhower matrix. Urgent is loud. Important is quiet.",
+      "Card 2 of 6. Two questions, four moves. Urgent and important: do now (crises, real deadlines). Important, not urgent: schedule (planning, people, prevention). Urgent, not important: delegate or limit (interruptions, most pings). Neither: drop (busywork, habits).",
+      "Card 3 of 6. The origin, 1954. Dwight D. Eisenhower, quoting a former college president in Evanston, Illinois: \"I have two kinds of problems, the urgent and the important. The urgent are not important, and the important are never urgent.\" Stephen Covey drew the four boxes in 1989.",
+      "Card 4 of 6. In agencies, urgent work shouts. The client email: the whole team drops the pitch deck. The status call: could it be a written update? The growth work: pipeline, training, process. Schedule it.",
+      "Card 5 of 6. Try it this week: sort, then protect. One, list everything on your plate today. Two, put each item in one of the four boxes. Three, block two hours for one Schedule item and guard them.",
+      "Card 6 of 6. Remember: do what matters before it's urgent. After Eisenhower (1954) and Covey (1989). What important work keeps losing to urgent work? Chan Leong, CEO, Speaker, Builder.",
+    ]),
+    body: [
+      { type: "p", text: "You answered every email today. You sat through every meeting. And the work that would actually grow your business? Still not started." },
+      { type: "p", text: "That is the trap the Eisenhower matrix is built to catch." },
+
+      { type: "h2", text: "What is the Eisenhower matrix?" },
+      { type: "p", text: "It is a way to sort your work by asking **two separate questions** about every task. Is it urgent: does it need attention now? Is it important: does it move your goals, your team or your clients forward? Put the two together and you get four boxes, each with its own move." },
+      { type: "ul", items: [
+        "**Urgent and important: do it now.** Real crises and real deadlines.",
+        "**Important, not urgent: schedule it.** Planning, prevention, building people and relationships.",
+        "**Urgent, not important: delegate it or limit it.** Interruptions, most messages, many meetings.",
+        "**Neither: drop it.** Busywork and habits that fill time.",
+      ] },
+
+      { type: "h2", text: "Where does it come from?" },
+      { type: "p", text: "On 19 August 1954, President Dwight D. Eisenhower spoke to the Second Assembly of the World Council of Churches in Evanston, Illinois. He quoted \"a former college president\": \"I have two kinds of problems, the urgent and the important. The urgent are not important, and the important are never urgent.\"" },
+      { type: "p", text: "Two details are worth knowing. Eisenhower credited the line to someone else, and he never drew a grid. The four boxes came from **Stephen Covey**, who laid out the time management matrix in The 7 Habits of Highly Effective People (1989) and argued that effective people spend more of their time on important but not urgent work." },
+
+      { type: "h2", text: "Why does urgent work keep winning?" },
+      { type: "p", text: "Researchers have measured it. In 2018, Meng Zhu, Yang Yang and Christopher Hsee published \"The Mere Urgency Effect\" in the Journal of Consumer Research. Across five experiments, people chose urgent tasks with objectively lower payoffs over important tasks with better ones." },
+      { type: "p", text: "The effect was stronger in people who felt busy, and it shrank when the payoffs were made visible at the moment of choosing. In other words, making the value of important work visible is one of the best defences. A deadline feels like a reason, clearing small things feels like progress, and important work has no clock until it turns into a crisis." },
+
+      { type: "h2", text: "How does it show up in marketing and agencies?" },
+      { type: "ul", items: [
+        "**Do now:** a live campaign with a broken link, a client crisis, a pitch due tomorrow.",
+        "**Schedule:** the new-business pipeline, training the team, fixing the process that keeps causing late nights.",
+        "**Delegate or limit:** status calls that could be a written update, routine approvals, most chat pings.",
+        "**Drop:** reports nobody reads, decks rebuilt from scratch every month.",
+      ] },
+      { type: "p", text: "In many agencies, the Schedule box is exactly what gets cancelled when a client calls. That is how a busy year ends with the same problems it started with. It is the same logic as [opportunity cost](/insights/opportunity-cost): every hour on urgent noise is an hour taken from the work that compounds. And as [Parkinson's law](/insights/parkinsons-law) warns, urgent work will happily expand to fill whatever time you leave open." },
+
+      { type: "h2", text: "How do you practise it?" },
+      { type: "ol", items: [
+        "List everything on your plate today, big and small.",
+        "Put each item in one of the four boxes. Be strict: urgent means something goes wrong soon if you wait; important means it moves a real goal.",
+        "Block two hours this week for one Schedule item and treat it like a client meeting.",
+        "At the end of the week, look back at how much time went to each box.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "ul", items: [
+        "Treating every client email as urgent because it came from a client.",
+        "Calling something important because the person asking is senior.",
+        "Leaving the Schedule box empty until its items turn into crises.",
+        "Sorting once and never again. The boxes change as the week changes.",
+      ] },
+
+      { type: "h2", text: "What important work keeps losing to urgent work?" },
+      { type: "p", text: "Name it, put it in the Schedule box, and give it two protected hours this week." },
+    ],
+    faq: [
+      { q: "What is the Eisenhower matrix in simple terms?", a: "A four-box way to sort tasks by two questions: is it urgent, and is it important? Do urgent and important work now, schedule important work, delegate or limit urgent but unimportant work, and drop the rest." },
+      { q: "Did Eisenhower invent the Eisenhower matrix?", a: "Not exactly. In a 1954 speech he quoted a former college president on urgent and important problems. Stephen Covey turned the idea into the four-quadrant matrix in The 7 Habits of Highly Effective People (1989)." },
+      { q: "Why do people choose urgent tasks over important ones?", a: "Research on the mere urgency effect (Zhu, Yang and Hsee, 2018) found people pick urgent tasks even when important tasks pay more. The pull is stronger when people feel busy and weaker when the payoffs are made visible." },
+      { q: "Which quadrant matters most?", a: "Important but not urgent work, such as planning, training and prevention. Nothing forces it onto the calendar, so it has to be scheduled and protected." },
+    ],
+    sources: [
+      { label: "Dwight D. Eisenhower, Address at the Second Assembly of the World Council of Churches, Evanston, Illinois, 19 August 1954 (The American Presidency Project)", href: "https://www.presidency.ucsb.edu/documents/address-the-second-assembly-the-world-council-churches-evanston-illinois" },
+      { label: "Quote Investigator, \"What Is Important Is Seldom Urgent and What Is Urgent Is Seldom Important\"", href: "https://quoteinvestigator.com/2014/05/09/urgent/" },
+      { label: "Stephen R. Covey, The 7 Habits of Highly Effective People (1989)", href: "https://www.franklincovey.com/the-7-habits/" },
+      { label: "Meng Zhu, Yang Yang and Christopher K. Hsee, \"The Mere Urgency Effect\", Journal of Consumer Research (2018), via Johns Hopkins University", href: "https://hub.jhu.edu/2018/05/31/meeting-deadlines-time-management-behaviors" },
+    ],
+    keywords: ["Eisenhower matrix", "urgent vs important", "Eisenhower box", "Covey time management matrix", "mere urgency effect", "prioritisation", "mental models", "agency leadership"],
+  },
+  {
+    slug: "map-is-not-the-territory",
+    title: "The Map Is Not the Territory: Trust the Map, Check the Ground",
+    seoTitle: "The Map Is Not the Territory: A Mental Model for Leaders",
+    description:
+      "The map is not the territory: every report, dashboard and model simplifies reality. Where the idea comes from (Korzybski, 1931), New Coke, and how leaders use it.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-22",
+    digestDate: "2026-12-20",
+    summary:
+      "\"The map is not the territory\" means your model of reality is not reality. Every dashboard, report, persona or plan is a simplified map: useful because it leaves things out, risky for the same reason. Alfred Korzybski introduced the phrase in 1931. New Coke shows the cost of forgetting it: Coca-Cola changed its formula after taste tests with nearly 200,000 consumers, then brought the original back 79 days later.",
+    takeaways: [
+      "Every report, dashboard and plan is a simplified map of reality, not reality itself.",
+      "Alfred Korzybski introduced the phrase in a 1931 paper, reprinted in Science and Sanity (1933).",
+      "A good map is useful because it has a similar structure to the territory, not because it is complete.",
+      "New Coke won taste tests with nearly 200,000 consumers but measured taste, not the bond people felt with the brand.",
+      "Trust the map, then go and check the ground.",
+    ],
+    carousel: cards("map-is-not-the-territory", [
+      "Card 1 of 6. Photo of Chan Leong. Mental models for leaders: the map is not the territory. Your model of reality is not reality.",
+      "Card 2 of 6. The idea: check the ground. The trap: \"The dashboard says we're fine.\" The fix: treat every report as a simplified map, then go and look.",
+      "Card 3 of 6. The origin, 1931. Alfred Korzybski introduced the phrase in a 1931 paper and wrote it up in Science and Sanity (1933): \"A map is not the territory it represents, but, if correct, it has a similar structure to the territory, which accounts for its usefulness.\"",
+      "Card 4 of 6. The case, 1985: New Coke won the taste test. Coca-Cola changed its formula after taste tests with nearly 200,000 consumers preferred the new one. 79 days later the original was back as Coca-Cola Classic. The tests measured taste, not the bond people felt with the brand.",
+      "Card 5 of 6. In agencies, reports are maps. The media plan: real audiences behave differently. The persona deck: real customers are messier. The status report: talk to the team doing the work.",
+      "Card 6 of 6. Remember: trust the map, check the ground. After Alfred Korzybski (1931). Which dashboard have you stopped questioning? Chan Leong, CEO, Speaker, Builder.",
+    ]),
+    body: [
+      { type: "p", text: "The dashboard is green. The report says the campaign is on track. The persona deck says the customer wants exactly what you built." },
+      { type: "p", text: "All three can be true on paper and wrong in real life. That gap has a name: **the map is not the territory**." },
+
+      { type: "h2", text: "What does \"the map is not the territory\" mean?" },
+      { type: "p", text: "Every description of reality is a simplification. A map leaves out most of the land so you can find your way; a dashboard leaves out most of the business so you can see a few numbers. That is what makes them useful. The danger starts when we forget the simplification and treat the map as the thing itself." },
+
+      { type: "h2", text: "Where does it come from?" },
+      { type: "p", text: "Alfred Korzybski, a Polish-American engineer and philosopher, introduced the phrase in a paper presented in New Orleans, Louisiana, on 28 December 1931, later reprinted in his book Science and Sanity (1933). His full line: \"A map is not the territory it represents, but, if correct, it has a similar structure to the territory, which accounts for its usefulness.\"" },
+      { type: "p", text: "Notice the second half. Korzybski was not saying maps are useless. He was saying a map is valuable only as far as its structure matches the ground, and you have to keep checking that it still does." },
+
+      { type: "h2", text: "What happens when you forget it? The New Coke story" },
+      { type: "p", text: "In 1985, Coca-Cola's lead was slipping. The company changed its formula, adopting a version preferred in taste tests with **nearly 200,000 consumers**, and launched it on 23 April 1985." },
+      { type: "p", text: "The map said people preferred the new taste. The territory said something else: people felt a bond with the original that no taste test measured. Calls and protests poured in, and on 11 July 1985 the original returned as Coca-Cola Classic, **79 days** after the change. The research was not wrong about taste. It was a map of taste, and the decision needed a map of loyalty too." },
+
+      { type: "h2", text: "How does it show up in marketing and agencies?" },
+      { type: "ul", items: [
+        "**The media plan** is a map of reach. Real audiences skip, scroll and behave differently from the model.",
+        "**The persona deck** is a map of the customer. Real customers are messier, and the useful insight is often in what the persona left out.",
+        "**The status report** is a map of the project. The territory is the team doing the work, so talk to them.",
+        "**The dashboard** is a map of performance. A green number can hide a red experience.",
+      ] },
+      { type: "p", text: "It pairs naturally with [confirmation bias](/insights/confirmation-bias): once we like a map, we look for evidence that agrees with it instead of going to see the ground." },
+
+      { type: "h2", text: "How do you practise it?" },
+      { type: "ol", items: [
+        "Pick one report or dashboard you rely on every week.",
+        "Write down what it leaves out: which customers, which behaviours, which costs.",
+        "Go and see the real thing this week: sit in on a sales call, read raw customer comments, or talk to the person doing the work.",
+      ] },
+
+      { type: "h2", text: "Common mistakes" },
+      { type: "ul", items: [
+        "Throwing maps away. The point is not to distrust every report but to know what each one leaves out.",
+        "Trusting a map because it is detailed. More detail is not the same as a closer match to the ground.",
+        "Updating the territory to fit the map, such as pushing customers to behave like the persona.",
+      ] },
+
+      { type: "h2", text: "Which dashboard have you stopped questioning?" },
+      { type: "p", text: "Pick it, and go and check the ground behind it this week." },
+    ],
+    faq: [
+      { q: "What does \"the map is not the territory\" mean?", a: "That any description of reality, such as a report, dashboard, model or plan, is a simplification and not reality itself. Maps are useful, but only as far as they still match the ground." },
+      { q: "Who said \"the map is not the territory\"?", a: "Alfred Korzybski introduced the phrase in a 1931 paper, reprinted in Science and Sanity (1933). He credited mathematician Eric Temple Bell for the related phrase \"the map is not the thing mapped\"." },
+      { q: "What is a business example of the map not being the territory?", a: "New Coke. In 1985 Coca-Cola changed its formula after taste tests with nearly 200,000 consumers, then brought the original back as Coca-Cola Classic 79 days later. The tests measured taste, not the attachment people felt to the brand." },
+      { q: "How can leaders apply it?", a: "Treat every report as a simplified map, list what it leaves out, and regularly go and see the real thing: customers, the team doing the work, and raw data." },
+    ],
+    sources: [
+      { label: "Map–territory relation (Wikipedia), on Alfred Korzybski's 1931 paper and Science and Sanity (1933)", href: "https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation" },
+      { label: "Alfred Korzybski, Science and Sanity (1933) (Wikipedia)", href: "https://en.wikipedia.org/wiki/Science_and_Sanity" },
+      { label: "The Coca-Cola Company, \"New Coke: The Most Memorable Marketing Blunder Ever?\"", href: "https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever" },
+    ],
+    keywords: ["the map is not the territory", "Alfred Korzybski", "map territory relation", "New Coke", "mental models", "agency leadership", "decision making", "dashboards"],
+  },
+  {
     slug: "confirmation-bias",
     title: "Confirmation Bias: Look for What Proves You Wrong",
     seoTitle: "Confirmation Bias: A Mental Model for Leaders",
