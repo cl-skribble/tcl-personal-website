@@ -14,6 +14,107 @@ const cards = (slug: string, alts: string[]) =>
 
 export const digestArticles: Article[] = [
   {
+    slug: "lindy-effect",
+    title: "The Lindy Effect: Bet on What Time Has Tested",
+    seoTitle: "The Lindy Effect: Why Old Ideas Outlast New Ones",
+    description:
+      "The Lindy effect says the longer an idea, book or tool has lasted, the longer it is likely to last. Its origin, the evidence, and how agencies can use it.",
+    topics: ["mental-models", "marketing"],
+    published: "2026-12-25",
+    digestDate: "2026-12-25",
+    summary:
+      "The Lindy effect says that for things which don't wear out, such as ideas, books, technologies and habits, the longer something has already survived, the longer it can be expected to keep going. People are the opposite: the older we get, the less time we have left. The name comes from Lindy's, a New York deli where comedians gathered, written up by Albert Goldman in 1964; Benoit Mandelbrot gave it maths in 1982 and Nassim Taleb made it famous in Antifragile (2012). For leaders, it is a way to size bets: put the core on what time has tested, and give new things a small test budget.",
+    takeaways: [
+      "For non-perishable things, age is a track record: the longer it has lasted, the longer it is likely to last.",
+      "It does not apply to perishable things such as people, devices or a single campaign.",
+      "The idea started as a comedians' rule of thumb at Lindy's deli in New York (Albert Goldman, 1964) and was formalised by Mandelbrot (1982) and Taleb (2012).",
+      "J. Richard Gott used age alone to forecast the Berlin Wall and 44 Broadway shows, and his predictions held.",
+      "Bet your core strategy on what has lasted, and test new platforms and tools with small, capped budgets.",
+    ],
+    carousel: cards("lindy-effect", [
+      "Card 1 of 6. Photo of Chan Leong speaking on stage. Mental models for leaders: the Lindy effect. What has lasted tends to last.",
+      "Card 2 of 6. Age is a track record. Perishable things (people, phones, food): older means less time left. Non-perishable things (ideas, books, tools): older means more time left. A book in print for 40 years can expect about 40 more.",
+      "Card 3 of 6. The origin, 1964. Albert Goldman, \"Lindy's Law\", The New Republic: comedians at Lindy's deli in New York believed the more TV you did, the shorter your career. \"Every year that passes without extinction doubles the additional life expectancy.\" Nassim Taleb, Antifragile (2012).",
+      "Card 4 of 6. Age as a forecast. Berlin Wall: 8 years old in 1969. J. Richard Gott gave it a 50% chance of 2 2/3 to 24 more years. It fell 20 years later. 44 Broadway shows: predicted from age alone in 1993. By 1999, 36 had closed, all within his predictions.",
+      "Card 5 of 6. In agencies: bet the core, test the new. The core: customer insight, a clear offer, a distinctive brand, trust. The test: this year's platform or AI tool, on a small budget. The people: writing, presenting, listening outlast any software.",
+      "Card 6 of 6. Bet on what time has tested. After Goldman (1964), Mandelbrot (1982) and Taleb (2012). Which old skill still wins you work?",
+    ]),
+    body: [
+      { type: "p", text: "Some ideas have lasted for centuries. This year's hottest trend will probably be gone by next year. That gap has a name." },
+      { type: "p", text: "It is called the Lindy effect, and once you see it, it changes where you put your time and money." },
+
+      { type: "h2", text: "What is the Lindy effect?" },
+      { type: "p", text: "For things that don't wear out the way living things do, such as ideas, books, technologies, habits and institutions, **the longer something has already survived, the longer it can be expected to keep going.** Age stops being a countdown and becomes a track record." },
+      { type: "p", text: "Nassim Taleb's example is a book. If it has been in print for forty years, you can expect it to stay in print for about forty more. If it is still in print ten years later, the expectation rises to about fifty more years." },
+
+      { type: "h2", text: "Why doesn't it apply to people?" },
+      { type: "p", text: "Because people are perishable. A seventy-year-old has fewer expected years ahead than a ten-year-old. The same goes for phones, machines, food and a particular campaign: they wear out, so every extra year means less time left." },
+      { type: "ul", items: [
+        "**Perishable** (people, devices, hardware, a single campaign): older means less time left.",
+        "**Non-perishable** (ideas, books, recipes, tools, professions, brands that keep renewing themselves): older means more time left, because surviving is itself evidence of robustness.",
+      ] },
+
+      { type: "h2", text: "Where does the name come from?" },
+      { type: "p", text: "From Lindy's, a delicatessen in New York where comedians gathered to talk shop. On 13 June 1964, the writer Albert Goldman described their folk belief in an article called \"Lindy's Law\" in The New Republic: a comedian has a fixed amount of material, so the more he appears on television, the faster his career burns out. A weekly show rarely survived its first season, while a comedian who stuck to specials and guest spots could last for decades." },
+      { type: "p", text: "The mathematician Benoit Mandelbrot reused the name in The Fractal Geometry of Nature (1982) and gave it a mathematical form. Nassim Taleb took the last step in Antifragile (2012), where he first called it the Lindy effect and applied it to anything without a natural expiry date. His summary: \"Every year that passes without extinction doubles the additional life expectancy.\"" },
+
+      { type: "h2", text: "Does it actually work?" },
+      { type: "p", text: "The astrophysicist J. Richard Gott tested a close cousin of the idea. In 1969, as a young tourist, he stood at the Berlin Wall and reasoned that there was nothing special about the moment of his visit. The wall was **8 years old**, so he gave it a 50% chance of lasting another 2⅔ to 24 years. It came down in November 1989, **20 years later**, inside his range. He published the method in Nature in 1993." },
+      { type: "p", text: "On 27 May 1993 he tried it on the **44 Broadway and Off-Broadway shows** then playing, predicting how long each would run using only how long it had run so far. When The New Yorker reported on it in 1999, **36 had closed, all within his predictions.** Long-running hits kept running; new shows mostly closed quickly." },
+
+      { type: "h2", text: "Why does time work as a filter?" },
+      { type: "ul", items: [
+        "**Survival is evidence.** Anything that has lasted decades has already been through recessions, fashions, rivals and technology shifts.",
+        "**Long life signals a real need.** If people keep using something, it is solving a problem that hasn't gone away.",
+        "**Most new things fail.** A new idea, platform or tool hasn't been tested by time yet, and most won't make it.",
+        "**Lifetimes follow a long tail.** Statisticians link the effect to power laws: a few things last a very long time, most vanish early.",
+      ] },
+
+      { type: "h2", text: "How does the Lindy effect apply in marketing and agencies?" },
+      { type: "ul", items: [
+        "**Bet the strategy on what has lasted:** customer insight, a clear offer, a distinctive brand, trust, word of mouth and good writing. These worked before social media and will work after it.",
+        "**Treat the new as experiments:** this year's platform, ad format or AI tool deserves a test budget, not the whole plan, until it has shown it will stay.",
+        "**Build people on durable skills:** writing, presenting, listening, negotiating and clear thinking outlast any software a junior learns.",
+        "**Read old books:** marketing classics still in print after decades have passed a test that most of this year's hot takes will fail.",
+      ] },
+      { type: "p", text: "This isn't an argument against new things. It is a way to decide how much to bet on each: the proven gets the core, the new gets a small, capped slice. It pairs well with [second-order thinking](/insights/second-order-thinking) when you weigh what a new channel will do over time, and with [survivorship bias](/insights/survivorship-bias), which reminds you that the things you can see lasting are not the only ones that were tried." },
+
+      { type: "h2", text: "How do you practise it this week?" },
+      { type: "ol", items: [
+        "List the tools, channels, methods and ideas your work relies on.",
+        "Next to each, note roughly how long it has been around.",
+        "Keep your core time and budget on the proven ones. Cap the newest at a small test slice, and review them every quarter.",
+        "When you choose what to read or learn next, give at least one slot to something that has lasted 20 years or more.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "ul", items: [
+        "Applying it to perishable things: people, devices, hardware or a particular campaign.",
+        "Treating old as good. Lasting is not the same as being right; some bad habits are very durable.",
+        "Reading an average as a guarantee. Long-lived things can still end suddenly.",
+        "Ignoring everything new. Every lasting thing was new once; the point is to size your bets, not to avoid them.",
+      ] },
+
+      { type: "h2", text: "Which old skill still wins you work?" },
+      { type: "p", text: "Look at the work you won this year. Chances are the deciding factor wasn't the newest tool in the deck, but something old: a sharp insight, a clear story, a relationship built on trust. Bet on what time has tested." },
+    ],
+    faq: [
+      { q: "What is the Lindy effect in simple terms?", a: "For things that don't wear out, such as ideas, books and technologies, the longer something has already lasted, the longer it is likely to keep lasting. A book in print for 40 years can be expected to last about 40 more." },
+      { q: "Where does the name Lindy effect come from?", a: "From Lindy's, a New York delicatessen where comedians gathered. Albert Goldman described their rule of thumb in \"Lindy's Law\" in The New Republic on 13 June 1964. Benoit Mandelbrot (1982) and Nassim Taleb (Antifragile, 2012) later turned it into the idea used today." },
+      { q: "Does the Lindy effect apply to people or companies?", a: "Not to people, devices or anything else that wears out: for those, older means less time left. It can apply to companies and brands only in so far as they keep renewing themselves; age alone does not protect a business." },
+      { q: "How can marketers use the Lindy effect?", a: "Put the core of the strategy on what has lasted, such as customer insight, a clear offer, a distinctive brand and trust, and test new platforms and tools with small, capped budgets until they prove they will stay." },
+    ],
+    sources: [
+      { label: "Albert Goldman, \"Lindy's Law\", The New Republic, 13 June 1964, pp. 34-35", href: "https://www.gwern.net/doc/statistics/probability/1964-goldman.pdf" },
+      { label: "Benoit Mandelbrot, The Fractal Geometry of Nature (1982)" },
+      { label: "Nassim Nicholas Taleb, Antifragile: Things That Gain from Disorder (2012)" },
+      { label: "J. Richard Gott III, on the Berlin Wall prediction and his Nature paper (vol. 363, p. 315, 1993), New Scientist", href: "https://www.asc.ohio-state.edu/kagan.1/AS1138/Lectures/Gott-NewScientist.html" },
+      { label: "Timothy Ferris, \"How to Predict Everything\", The New Yorker, 12 July 1999 (via Farnam Street)", href: "https://fs.blog/copernican-principle" },
+      { label: "Wikipedia, Lindy effect", href: "https://en.wikipedia.org/wiki/Lindy_effect" },
+    ],
+    keywords: ["Lindy effect", "Lindy's Law", "Nassim Taleb Antifragile", "Copernican principle", "J. Richard Gott", "mental models", "marketing strategy", "agency leadership"],
+  },
+  {
     slug: "eisenhower-matrix",
     title: "The Eisenhower Matrix: Urgent Is Loud, Important Is Quiet",
     seoTitle: "Eisenhower Matrix: Urgent vs Important for Leaders",
