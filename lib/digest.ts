@@ -14,6 +14,102 @@ const cards = (slug: string, alts: string[]) =>
 
 export const digestArticles: Article[] = [
   {
+    slug: "regression-to-the-mean",
+    title: "Regression to the Mean: Judge the Average, Not the Extreme",
+    seoTitle: "Regression to the Mean: Why Extremes Rarely Repeat",
+    description:
+      "Regression to the mean explains why a record month is often followed by a dip. Galton's 1886 discovery, Kahneman's flight instructors, and what leaders should do.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-29",
+    digestDate: "2026-12-29",
+    summary:
+      "Regression to the mean is the tendency for an unusually good or bad result to be followed by a more ordinary one. Every result mixes skill and luck, and an extreme result usually needed extreme luck, which doesn't repeat on demand. Francis Galton found it in 1886 in the heights of parents and children; Daniel Kahneman saw flight instructors mistake it for proof that yelling works; and in 1933 an economist wrote a whole book mistaking it for an economic law. For leaders, the lesson is to judge people, campaigns and clients on the average over several periods, not on the latest extreme.",
+    takeaways: [
+      "Every result is part skill and part luck; extreme results usually needed extreme luck.",
+      "After an extreme result, the next one is likely to be closer to normal even if nothing changed.",
+      "Galton (1886) found children of very tall parents were tall, but only about two-thirds as far above average.",
+      "Kahneman's flight instructors credited yelling for improvements that were just regression to the mean.",
+      "Judge on several periods, expect extremes to move back, and compare with a baseline before crediting a fix.",
+    ],
+    carousel: cards("regression-to-the-mean", [
+      "Card 1 of 6. Photo of Chan Leong, arms crossed, mid-conversation. Mental models for leaders: regression to the mean. Extremes rarely repeat.",
+      "Card 2 of 6. After the peak, the middle. Why: every result is part skill, part luck. An extreme result usually needed extreme luck. So: luck doesn't repeat on demand. The next result drifts back toward normal, even if nothing changed.",
+      "Card 3 of 6. The origin, 1886. Francis Galton compared 928 adult children with their 205 sets of parents. Tall parents, less tall children: children of very tall parents were tall, but only about two-thirds as far above average.",
+      "Card 4 of 6. The case, Israeli Air Force. Praise or punishment? \"On many occasions I have praised flight cadets for clean execution of some aerobatic maneuver, and in general when they try it again, they do worse.\" Praise followed the best flights, yelling the worst. The next flight moved back to normal either way. (Daniel Kahneman, Nobel autobiography, 2002)",
+      "Card 5 of 6. In agencies, don't over-read one result. The record month: then a dip, not always complacency. The flop campaign: then a rebound, not proof the panic meeting worked. The star pitch: one great deck doesn't make a great hire.",
+      "Card 6 of 6. Judge the average, not the extreme. After Francis Galton (1886) and Daniel Kahneman. Which result are you over-reading right now?",
+    ]),
+    body: [
+      { type: "p", text: "Your team just had its best month ever. Next month, the numbers drop. Did they get lazy?" },
+      { type: "p", text: "Probably not. What you are seeing has a name, and it fools experienced managers every week." },
+
+      { type: "h2", text: "What is regression to the mean?" },
+      { type: "p", text: "When a result is unusually good or unusually bad, **the next result is likely to be closer to normal**. Not because anything changed, but because every result is part skill and part luck, and luck doesn't repeat on demand." },
+      { type: "p", text: "It sounds obvious written down. In practice, when the next result moves back to normal we look for a reason, and we usually find one: the praise, the scolding, the new manager, the change of agency." },
+
+      { type: "h2", text: "Why does it happen?" },
+      { type: "ul", items: [
+        "**Every result mixes skill and luck.** Skill is steady; luck swings both ways.",
+        "**Extreme results need extreme luck.** A record month usually had good skill and good luck at the same time.",
+        "**Luck resets.** Next time it is more likely to be ordinary, so the result drifts back toward the real level.",
+        "**The more luck in a result, the stronger the pull back.** One campaign or one pitch carries a lot of luck; a five-year track record carries much less.",
+      ] },
+
+      { type: "h2", text: "Where does the idea come from?" },
+      { type: "p", text: "Francis Galton found it while studying heredity. In his 1886 paper \"Regression towards mediocrity in hereditary stature\", he compared the heights of **928 adult children with their 205 sets of parents**. Very tall parents had tall children, but on average the children were only about **two-thirds as far above average** as their parents. Very short parents had children who were short, but less so. The word regression in statistics comes from this study." },
+
+      { type: "h2", text: "What happened with Kahneman's flight instructors?" },
+      { type: "p", text: "In the 1960s, the young psychologist Daniel Kahneman was teaching Israeli Air Force flight instructors that praise works better than punishment for learning skills. A senior instructor disagreed. Kahneman recorded his words in his 2002 Nobel autobiography: \"On many occasions I have praised flight cadets for clean execution of some aerobatic maneuver, and in general when they try it again, they do worse.\" When he yelled after a bad manoeuvre, the instructor said, the next one was usually better." },
+      { type: "p", text: "His observation was right; his explanation was wrong. **Praise came after a cadet's best flights**, which were likely to be followed by more ordinary ones anyway. **Yelling came after the worst flights**, which were likely to be followed by better ones anyway. Kahneman called it one of the most satisfying eureka moments of his career." },
+
+      { type: "h2", text: "Can it fool whole industries?" },
+      { type: "p", text: "Yes. In 1933, the Northwestern University economist Horace Secrist published The Triumph of Mediocrity in Business after about ten years of work. In over 200 charts and tables he showed that the most profitable firms tended to do worse in later years, while the least profitable tended to improve. He concluded that competition was dragging business toward mediocrity." },
+      { type: "p", text: "The statistician Harold Hotelling reviewed the book the same year and showed that the pattern proved nothing of the kind: group firms by one extreme year and their later results will drift toward the average simply because of regression to the mean." },
+
+      { type: "h2", text: "How does regression to the mean show up in agencies?" },
+      { type: "ul", items: [
+        "**The record month, then a dip.** Not always complacency. Check the average before calling a meeting.",
+        "**The flop campaign, then a rebound.** Not proof that the emergency meeting or the scolding worked.",
+        "**The star pitch.** One brilliant deck or portfolio piece is a weak signal about a hire; look at the body of work.",
+        "**New agency, new results.** Clients often switch after an unusually bad stretch, so the next stretch tends to look better whoever runs it. Worth remembering when you win an account, and when you lose one.",
+        "**Test winners.** The best ad in a small test often disappoints when it scales, because some of its win was luck.",
+      ] },
+      { type: "p", text: "It pairs with [confirmation bias](/insights/confirmation-bias), which makes us keep the story that the scolding worked, and with [survivorship bias](/insights/survivorship-bias), which hides the many lucky streaks that ended quietly." },
+
+      { type: "h2", text: "How do you use it this week?" },
+      { type: "ol", items: [
+        "Pick last month's best and worst result in your team or business.",
+        "Put each next to its 6- to 12-month average.",
+        "Before praising or fixing, ask how much of the result was luck.",
+        "Before crediting any change, compare with a baseline or a group you didn't change.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "ul", items: [
+        "Crediting the intervention for the bounce back.",
+        "Thinking everyone ends up average. Real skill persists; regression only removes the luck.",
+        "Feeling owed a comeback after a bad run. Luck has no memory; that is the gambler's fallacy, a different error.",
+        "Hiring, firing or promoting on one result.",
+      ] },
+
+      { type: "h2", text: "Which result are you over-reading right now?" },
+      { type: "p", text: "Look at the last result that made you celebrate or panic. Then look at the average behind it. Judge the average, not the extreme." },
+    ],
+    faq: [
+      { q: "What is regression to the mean in simple terms?", a: "When a result is unusually good or bad, the next one tends to be closer to normal, because part of the first result was luck and luck doesn't repeat on demand." },
+      { q: "Who discovered regression to the mean?", a: "Francis Galton, in his 1886 paper \"Regression towards mediocrity in hereditary stature\", which compared the heights of 928 adult children with their parents." },
+      { q: "What is the flight instructor example?", a: "Israeli Air Force instructors told Daniel Kahneman that praise was followed by worse flights and yelling by better ones. Kahneman showed it was regression to the mean: praise followed the best flights and yelling the worst, so the next flight moved toward normal either way." },
+      { q: "How should managers use regression to the mean?", a: "Judge people and campaigns on several periods, expect extreme results to move back toward the average, and compare with a baseline before crediting any fix or change." },
+    ],
+    sources: [
+      { label: "Francis Galton, \"Regression towards mediocrity in hereditary stature\", Journal of the Anthropological Institute 15 (1886), pp. 246-263", href: "https://www.york.ac.uk/depts/maths/histstat/galton_reg.htm" },
+      { label: "Daniel Kahneman, Nobel Prize autobiography (2002)", href: "https://www.nobelprize.org/prizes/economics/2002/kahneman/auto-biography/" },
+      { label: "Daniel Kahneman, Thinking, Fast and Slow (2011)" },
+      { label: "Horace Secrist, The Triumph of Mediocrity in Business (1933), and Harold Hotelling's review in the Journal of the American Statistical Association (1933)", href: "https://en.wikipedia.org/wiki/Horace_Secrist" },
+    ],
+    keywords: ["regression to the mean", "regression toward the mean", "Francis Galton", "Kahneman flight instructors", "Horace Secrist", "mental models", "performance management", "agency leadership"],
+  },
+  {
     slug: "lindy-effect",
     title: "The Lindy Effect: Bet on What Time Has Tested",
     seoTitle: "The Lindy Effect: Why Old Ideas Outlast New Ones",
