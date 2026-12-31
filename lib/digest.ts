@@ -14,6 +14,110 @@ const cards = (slug: string, alts: string[]) =>
 
 export const digestArticles: Article[] = [
   {
+    slug: "dichotomy-of-control",
+    title: "The Dichotomy of Control: You Can Do Everything Right and Still Lose",
+    seoTitle: "Dichotomy of Control: Doing Everything Right and Losing",
+    description:
+      "The dichotomy of control explains why you can do everything right and still lose. Epictetus, Cicero's archer, the Super Bowl XLIX call, and how leaders should judge results.",
+    topics: ["mental-models", "leadership"],
+    published: "2026-12-31",
+    digestDate: "2026-12-31",
+    summary:
+      "The dichotomy of control is the Stoic idea that some things are up to you and some are not. Your effort, preparation, spending and conduct are inputs you choose; the result also depends on other people, timing and luck. That is why you can do everything right and still lose. Epictetus opened his handbook with the idea, Cicero illustrated it with an archer who controls his aim but not the wind, and modern research backs it: people who focus on what they can control cope better, and process goals beat outcome goals. For leaders, the practice is simple: judge the inputs, learn from the outcome, and don't let one result define you.",
+    takeaways: [
+      "Money and effort are inputs. Neither one buys a guaranteed outcome.",
+      "Epictetus: \"Some things are in our control and others not.\" Cicero's archer controls the aim, not the wind.",
+      "Judging a decision only by its result is what poker player Annie Duke calls resulting.",
+      "Research links a sense of control to better coping, and process goals to far better performance than outcome goals.",
+      "After a loss, ask whether you did your best work with what you knew. Fix the process, not the mood.",
+    ],
+    carousel: cards("dichotomy-of-control", [
+      "Card 1 of 6. Photo of Chan Leong talking to camera. Mental models for leaders: you can do everything right and still lose. Own the effort. Hold the outcome loosely.",
+      "Card 2 of 6. You choose the inputs, not the outcome. Yours: your effort, your preparation, how you spend, how you treat people. Not yours: the client's decision, the scale, other people's choices, the wind.",
+      "Card 3 of 6. The origin, 45 BC. Cicero's Stoic archer does everything in his power to aim straight. The bow and the aim are his. The wind is not. \"Some things are in our control and others not.\" Epictetus, Enchiridion 1, translated by Elizabeth Carter.",
+      "Card 4 of 6. The case, Super Bowl XLIX, 2015. Worst call ever? Seattle, one yard from winning, 26 seconds left. They passed. Intercepted. The odds: 109 passes from the 1-yard line that NFL season; Wilson's was the first to be picked off. Resulting: Annie Duke's word for judging a decision only by how it turned out.",
+      "Card 5 of 6. What the research says: control is learned. 1966, Julian Rotter: people who believe their actions matter (internal locus of control) cope better. 2016, Maier and Seligman: giving up is the default; seeing that you have control is what's learned. 2022, 27 studies: process goals lifted sports performance far more than outcome goals.",
+      "Card 6 of 6. Own the effort fully. Hold the outcome loosely. After Epictetus, Cicero and Annie Duke. When did you do everything right and still lose?",
+    ]),
+    body: [
+      { type: "p", text: "You spend three weeks on a pitch. Late nights, the best deck your team has made all year. The client goes with the cheaper agency." },
+      { type: "p", text: "Or you serve a client well for four years, a new head of marketing walks in, and one email ends it. Most of us respond the same way: we blame ourselves, work even harder, and take the loss home. Do that long enough and something starts to break." },
+
+      { type: "h2", text: "What is the dichotomy of control?" },
+      { type: "p", text: "It is the rule nobody teaches you: **money and effort are inputs, and neither one buys the outcome**. You choose what goes in. You don't choose what comes out." },
+      { type: "ul", items: [
+        "You can buy a house, but not your neighbours.",
+        "You can buy supplements and insurance, but not your health or peace of mind.",
+        "You can train every day, but you don't control the scale on race day.",
+        "You can be a good parent, but your children make their own choices.",
+      ] },
+      { type: "p", text: "None of this means the inputs don't matter. They change the odds. They just don't guarantee the result." },
+
+      { type: "h2", text: "Where does the idea come from?" },
+      { type: "p", text: "It is more than 2,000 years old. The Greek Stoic philosopher Epictetus opened his handbook, the Enchiridion, with it. In Elizabeth Carter's translation: \"Some things are in our control and others not.\" Our opinions, desires and actions are ours; our body, property and reputation depend partly on others." },
+      { type: "p", text: "Cicero gave the Stoics' favourite picture of it in De Finibus (45 BC): an archer does everything in his power to aim straight. He controls the bow, the training and the aim. Once the arrow leaves, a gust of wind can still carry it wide. **Hitting the target is not fully up to him; aiming well is.**" },
+
+      { type: "h2", text: "Was Super Bowl XLIX the worst call ever?" },
+      { type: "p", text: "On 1 February 2015, the Seattle Seahawks were one yard from winning the Super Bowl, with 26 seconds left. Instead of running the ball, they passed. Malcolm Butler intercepted it, New England won, and the call was labelled one of the worst in history." },
+      { type: "p", text: "Look at the input instead of the outcome. According to ESPN Stats & Information, Russell Wilson's throw was the **109th pass from the 1-yard line that NFL season, and the first to be intercepted**. A rare bad result does not prove a bad decision. The former poker player Annie Duke calls the habit of judging decisions only by their outcomes **resulting**, in her book Thinking in Bets (2018)." },
+
+      { type: "h2", text: "Does money follow the same rule?" },
+      { type: "p", text: "Mostly, yes. In a 2023 study in PNAS, Matthew Killingsworth, Daniel Kahneman and Barbara Mellers found that for most people, higher income goes with more day-to-day happiness. But for the unhappiest 20%, happiness rose with income only up to about **$100,000 a year** and then flattened. Money can't fix what money didn't break." },
+      { type: "p", text: "The Harvard Study of Adult Development, which has followed its participants since 1938, points the same way. Its director, Robert Waldinger, has said it wasn't cholesterol at 50 that predicted health at 80, but relationship satisfaction: \"The people who were the most satisfied in their relationships at age 50 were the healthiest at age 80.\"" },
+
+      { type: "h2", text: "So should you stop caring about results?" },
+      { type: "p", text: "No. The point is to put your energy where it works. In 1966 the psychologist Julian Rotter described **locus of control**: whether people believe their own actions shape what happens to them. An internal locus of control has since been linked to lower stress and better coping at work." },
+      { type: "p", text: "For 50 years, psychologists believed helplessness was learned. In 2016, Steven Maier and Martin Seligman, who coined the term, reviewed the neuroscience and concluded the original theory \"got it backward\": passivity is the brain's default under prolonged stress, and **noticing that you have control is what is learned**. Control is a skill." },
+      { type: "p", text: "And in sport, a 2022 meta-analysis of 27 studies by Ollie Williamson and colleagues found that **process goals improved performance far more than outcome goals** (effect sizes of 1.36 versus 0.09)." },
+
+      { type: "h2", text: "How does it apply in agencies?" },
+      { type: "ul", items: [
+        "**The lost pitch.** Ask one question: did we do our best work with what we knew? If yes, keep the process. If no, fix the process, not the mood.",
+        "**The lost client.** A new decision-maker, a budget cut or a merger are outside your control. The quality of the work and the relationship are inside it.",
+        "**Reviewing people.** Judge the decisions and the work, not only whether the campaign happened to land.",
+        "**Planning.** Set process goals your team controls, such as outreach, quality checks and response times, next to the outcome targets.",
+      ] },
+      { type: "p", text: "It pairs with [regression to the mean](/insights/regression-to-the-mean), which reminds you how much luck sits in any single result, and with [high agency](/insights/high-agency), which is about acting fully on the part that is yours." },
+
+      { type: "h2", text: "How do you practise it this week?" },
+      { type: "ol", items: [
+        "Pick one result that is weighing on you.",
+        "Split it into two lists: what you controlled and what you didn't.",
+        "Grade only the first list. Write down one change to the process.",
+        "Let the second list go. Learn from it, but don't let it define you.",
+      ] },
+
+      { type: "h2", text: "What are the common mistakes?" },
+      { type: "ul", items: [
+        "Using it as an excuse. Outside factors explain some losses, not all of them.",
+        "Not caring about results. The aim is to care fully about the effort and hold the outcome loosely.",
+        "Resulting: praising lucky wins and punishing unlucky losses.",
+        "Taking the loss home. One outcome is information, not a verdict on you.",
+      ] },
+
+      { type: "h2", text: "When did you do everything right and still lose?" },
+      { type: "p", text: "Judge the inputs. Learn from the outcome. Own the effort fully, and hold the outcome loosely." },
+    ],
+    faq: [
+      { q: "What is the dichotomy of control?", a: "The Stoic idea that some things are in your control, such as your effort, choices and conduct, and others are not, such as other people's decisions and luck. You focus your energy on the first and accept the second." },
+      { q: "Who came up with the dichotomy of control?", a: "It comes from Stoic philosophy. Epictetus opens his Enchiridion with it, and Cicero illustrated it in De Finibus (45 BC) with an archer who controls his aim but not the wind." },
+      { q: "What is resulting?", a: "Annie Duke's term, from Thinking in Bets (2018), for judging the quality of a decision only by its outcome, such as calling Seattle's Super Bowl XLIX pass the worst call ever because it was intercepted." },
+      { q: "Is the dichotomy of control the same as not caring about results?", a: "No. You still want the result and work hard for it. You judge yourself on the inputs you controlled, learn from the outcome, and don't let one result define you." },
+    ],
+    sources: [
+      { label: "Epictetus, Enchiridion, chapter 1 (tr. Elizabeth Carter)", href: "https://olli.gmu.edu/docstore/600docs/0903-602-Epictetus.pdf" },
+      { label: "Cicero, De Finibus Bonorum et Malorum, Book III (Loeb, tr. H. Rackham, 1931)", href: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Finibus/3*.html" },
+      { label: "ESPN Stats & Information, \"Inside Seattle's decision to pass from the 1\" (2015)", href: "https://africa.espn.com/blog/statsinfo/post/_/id/102175/inside-seattles-decision-to-pass-from-the-1" },
+      { label: "Annie Duke, Thinking in Bets (2018)" },
+      { label: "Killingsworth, Kahneman and Mellers, \"Income and emotional well-being: A conflict resolved\", PNAS (2023)", href: "https://ui.adsabs.harvard.edu/abs/2023PNAS..12008661K" },
+      { label: "Harvard Gazette, \"Good genes are nice, but joy is better\" (2017), on the Harvard Study of Adult Development", href: "https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/" },
+      { label: "Julian B. Rotter, \"Generalized expectancies for internal versus external control of reinforcement\", Psychological Monographs (1966)" },
+      { label: "Steven F. Maier and Martin E. P. Seligman, \"Learned helplessness at fifty: Insights from neuroscience\", Psychological Review (2016)", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4920136" },
+      { label: "Williamson et al., \"The performance and psychological effects of goal setting in sport: A systematic review and meta-analysis\", International Review of Sport and Exercise Psychology (2022)", href: "https://doi.org/10.1080/1750984X.2022.2116723" },
+    ],
+    keywords: ["dichotomy of control", "you can do everything right and still lose", "Epictetus", "Stoic archer", "resulting", "Annie Duke", "locus of control", "process goals", "mental models", "agency leadership"],
+  },
+  {
     slug: "regression-to-the-mean",
     title: "Regression to the Mean: Judge the Average, Not the Extreme",
     seoTitle: "Regression to the Mean: Why Extremes Rarely Repeat",
